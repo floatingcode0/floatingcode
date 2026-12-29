@@ -31,7 +31,7 @@
   "legalName": "Floating Code AB",
   "url": "https://floatingcode.se/",
   "logo": "https://floatingcode.se/logga.png",
-  "description": "Kurser i spelutveckling för barn 6–15 år i Roblox Studio, Scratch och ScratchJr, samt workshops, föreläsningar och julkalendrar i programmering för skolan.",
+  "description": "Kurser i spelutveckling för barn 6–15 år i Roblox Studio, Scratch och ScratchJr, samt workshops, lovkurser och föreläsningar för skola, kommun och bostadsbolag.",
   "email": "info@floatingcode.se",
   "telephone": "+46852513327",
   "founder": {
@@ -51,11 +51,11 @@
 </script>
 <link rel="icon" type="image/png" href="logga.png">
 <meta property="og:title" content="Roblox- och Scratch-kurser för barn | Floating Code">
-<meta property="og:description" content="Kurser i Roblox Studio, Scratch och ScratchJr för barn, julkalendrar i programmering för skolan samt workshops och föreläsningar.">
+<meta property="og:description" content="Kurser i Roblox Studio, Scratch och ScratchJr för barn, samt workshops, lovkurser och föreläsningar för skola, kommun och bostadsbolag.">
 <meta property="og:image" content="https://floatingcode.se/logga.png">
 <meta property="og:url" content="https://floatingcode.se/">
 <meta property="og:type" content="website">
-<meta name="description" content="Kurser i programmering och spelutveckling för barn 6–15 år: Roblox Studio, Scratch och ScratchJr. Digitala kurser hemma, workshops och julkalendrar för skolan.">
+<meta name="description" content="Kurser i programmering och spelutveckling för barn 6–15 år: Roblox Studio, Scratch och ScratchJr. Digitala kurser hemma, workshops och lovkurser för skola och kommun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -174,6 +174,7 @@ header .wrap{max-width:1220px}
 .btn-primary{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(29,42,77,.25)}
 .btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);margin-left:.6rem}
 @media(max-width:480px){.btn-ghost{margin-left:0;margin-top:.7rem}}
+@media(max-width:480px){.hero-grid .btn{padding-left:1.1rem;padding-right:1.1rem}}
 
 /* code window */
 .codewin{
@@ -213,18 +214,21 @@ header .wrap{max-width:1220px}
 
 /* DISCORD-RAD (alltid synlig, under säsongsbannern) */
 .discord-rad{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .9rem;
   background:var(--lavender-soft);color:var(--navy);text-align:center;
-  font-size:.95rem;font-weight:700;padding:.55rem 22px;
+  font-size:1rem;font-weight:700;padding:.55rem 22px;
   border-bottom:1px solid rgba(29,42,77,.08);
 }
 .discord-rad a{
-  display:inline-block;margin-left:.5rem;background:#5865F2;color:#fff;
-  padding:.3rem .9rem;border-radius:999px;text-decoration:none;font-weight:800;white-space:nowrap;
+  display:inline-block;background:#5865F2;color:#fff;font-size:1.05rem;line-height:1.4;
+  padding:.6rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:800;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(88,101,242,.35);
 }
 .discord-rad a:hover{background:#4752C4}
-.discord-rad small{display:block;font-weight:600;font-size:.78rem;color:#56627F;margin-top:.2rem}
+.discord-rad small{font-weight:700;font-size:.88rem}
+@media(max-width:820px){.discord-rad{flex-direction:column}}
 
-/* SÄSONGSBANNER (julkalendrar) */
+/* SÄSONGSBANNER */
 .sasong{
   background:linear-gradient(90deg,var(--navy) 0%,var(--navy-deep) 100%);
   color:#fff;text-align:center;font-size:.95rem;font-weight:700;
@@ -298,9 +302,12 @@ header .wrap{max-width:1220px}
 }
 @media(max-width:760px){.cup-start{grid-template-columns:1fr}}
 .cup-start-text{padding:2rem 1.9rem}
-.cup-start h3{color:#fff;font-size:1.45rem;margin-bottom:.6rem}
-.cup-start p{color:#E2DAF7}
-.cup-start .btn-primary{background:var(--mint-strong);box-shadow:0 6px 18px rgba(47,169,143,.35)}
+.cup-sektion{padding:44px 0 52px;background:#fff}
+.cup-sektion .cup-start{margin-top:0}
+.cup-start h2,.cup-start h3{color:#fff;font-size:clamp(1.38rem,4vw,2rem);margin-bottom:.6rem}
+.cup-start p,.cup-start .kurs-list li{color:#E2DAF7}
+.cup-start .kurs-list li::before{color:#F5C24B}
+.cup-start .btn-primary{background:#F5C24B;color:var(--navy);box-shadow:0 6px 18px rgba(20,31,59,.35)}
 .cup-start .btn-ghost{background:transparent;color:#fff;border-color:#fff}
 .cup-start img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
 
@@ -580,16 +587,16 @@ footer .flyt{
 <!-- SÄSONGSBANNER: syns automatiskt fram till datumet i
      data-till (ÅÅÅÅ-MM-DD) och försvinner sedan av sig själv.
      Byt text/länk/datum inför nästa säsong. -->
-<div class="sasong" id="sasong" data-till="2026-12-10">
-  🎄 Julkalendrar i programmering 2026. Licensen gäller hela skolan eller fritids. <a href="julkalendrar.html">Se kalendrarna &amp; priser →</a>
+<div class="sasong" id="sasong" data-till="2027-04-30">
+  🏆 Floating Code Cup 2027: anmälan är öppen! Gratis för barn 8–15 år. <a href="https://forms.gle/tF7uAgk39r8CFeTx8" target="_blank" rel="noopener">Anmäl ditt barn →</a>
 </div>
 
 <!-- DISCORD-RAD: alltid synlig högst upp. Byt länk i href om inbjudan ändras
-     (ändra då även i discord/index.html). -->
+     (ändra då även i discord/index.html). Låt åldersgränsen stå kvar, för Discord kräver 13 år. -->
 <div class="discord-rad">
-  💬 Häng med i Flytisar, Floating Codes Discord för Roblox byggare!
+  <span>💬 Häng med i Flytisar!</span>
   <a href="https://discord.gg/XdJKcejZKn" target="_blank" rel="noopener">Gå med i Discord →</a>
-  <small>Discord har 13-årsgräns. Yngre? Be en vuxen om hjälp.</small>
+  <small>För Robloxbyggare. Du måste ha fyllt 13 år.</small>
 </div>
 
 <header>
@@ -608,7 +615,7 @@ footer .flyt{
          lägg till <li><a href="#nytt-namn">Namn</a></li> -->
     <ul class="nav-links">
       <li><a href="aktuella-kurser.html">Kurser</a></li>
-      <li><a href="#skolan">Skolan</a></li>
+      <li><a href="boka.html">Boka</a></li>
       <li><a href="floating-code-cup.html">Cupen 🏆</a></li>
       <li><a href="#forelasningar">Föreläsningar</a></li>
       <li><a href="https://discord.gg/XdJKcejZKn" target="_blank" rel="noopener">Discord 💬</a></li>
@@ -630,7 +637,7 @@ footer .flyt{
       <h1>Teknik ska vara <span class="hl-mint">lekfullt</span> för alla barn</h1>
       <p class="lead"><strong>Barn</strong> får bygga egna spel i <strong>Roblox Studio</strong> (10–15 år), <strong>Scratch</strong> (7–9 år) och <strong>ScratchJr</strong> (6–7 år), hemma, i skolan eller på lov och event.<br>Alltid med nyfikenhet, värme och mycket skratt.</p>
       <a class="btn btn-primary" href="#tjanster">Se vad jag erbjuder</a>
-      <a class="btn btn-ghost" href="#kontakt">Kontakta mig</a>
+      <a class="btn btn-ghost" href="#cupen">Tävla i Cupen 🏆</a>
       <!-- Siffrorna under knapparna – uppdatera när nya milstolpar dyker upp -->
       <div class="hero-bevis">
         <div><strong>100+</strong> barn tävlade i Cupen 2026</div>
@@ -654,6 +661,34 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
     </figure>
   </div>
 </section>
+
+<!-- ================= SEKTION BÖRJAR: CUPEN =================
+     Stort kort för Floating Code Cup, direkt under heron.
+     Nedräkningen räknar själv ner till datumet i data-tema
+     och försvinner dagen efter. -->
+<section id="cupen" class="cup-sektion">
+  <div class="wrap">
+    <div class="cup-start">
+      <div class="cup-start-text">
+        <span class="tag-jul">tävling · gratis · 8–15 år</span>
+        <h2>Floating Code Cup 2027 🏆</h2>
+        <p>Bygg ett eget spel i Roblox Studio och tävla hemifrån. Förra året var över 100 barn med, och finalen avgörs live på scen framför publik.</p>
+        <ul class="kurs-list">
+          <li>Du behöver inte kunna något innan</li>
+          <li>Var med var du än bor i Sverige</li>
+          <li>Temat släpps fredag 29 januari</li>
+        </ul>
+        <div class="jul-ned" id="cup-ned" data-tema="2027-01-29"></div>
+        <div>
+          <a class="btn btn-primary" href="https://forms.gle/tF7uAgk39r8CFeTx8" target="_blank" rel="noopener">Anmäl ditt barn →</a>
+          <a class="btn btn-ghost" href="floating-code-cup.html">Så funkar det</a>
+        </div>
+      </div>
+      <img src="cup/cup-pokal.webp" alt="Vinnarpokalen från Floating Code Cup 2026" width="590" height="480">
+    </div>
+  </div>
+</section>
+<!-- ================= SEKTION SLUTAR: CUPEN ================= -->
 
 <!-- ================= SEKTION BÖRJAR: SAMARBETEN =================
      Namnen på uppdragsgivare och samarbetspartner. Lägg till
@@ -796,14 +831,14 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
       <div class="aud-card">
         <img class="aud-bild" src="foto/angelica-monter.webp" alt="Angelica berättar om Floating Code i montern på Bricks and Games" loading="lazy" style="object-position:center 28%">
         <span class="tag">fysiska kurser</span>
-        <h3>För företag</h3>
-        <p>Ge medarbetarnas barn en förmån utöver det vanliga! Jag håller fysiska kurser i Roblox Studio (10–15 år) och Scratch (7–9 år), på plats hos er eller i anslutning till arbetsplatsen.</p>
+        <h3>För företag &amp; bostadsbolag</h3>
+        <p>Ge medarbetarnas eller hyresgästernas barn något utöver det vanliga! Jag håller fysiska kurser i Roblox Studio (10–15 år) och Scratch (7–9 år), på plats hos er eller ute i ert bostadsområde.</p>
         <ul>
           <li>Fysiska kurser i spelutveckling för barn</li>
           <li>Lovkurser som gör skollovet kreativt</li>
           <li>Uppskattad familjeförmån inom employer branding</li>
         </ul>
-        <a class="aud-link" href="#kontakt">Hör av dig för upplägg och offert →</a>
+        <a class="aud-link" href="boka.html">Se lovveckan →</a>
       </div>
 
       <div class="aud-card lav">
@@ -814,22 +849,22 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
         <ul>
           <li>Roblox Studio för de äldre, 10–15 år</li>
           <li>Scratch för de yngre, 7–9 år</li>
-          <li>Julkalender med en kodutmaning om dagen 🎄</li>
+          <li>Floating Code Cup: tävla gratis hemifrån 🏆</li>
         </ul>
         <a class="aud-link" href="aktuella-kurser.html">Se digitala kurser →</a>
       </div>
 
       <div class="aud-card navy">
         <img class="aud-bild" src="foto/scratchjr.webp" alt="Två barn programmerar tillsammans i ScratchJr på surfplatta" loading="lazy">
-        <span class="tag">workshops &amp; julkalendrar</span>
-        <h3>För skola &amp; fritids</h3>
-        <p>Jag kommer till er och håller workshops i spelutveckling med klassen, eller så kör ni en av mina digitala julkalendrar. Allt kopplat till Lgr22, inom teknik och bild.</p>
+        <span class="tag">workshops &amp; kommunpaket</span>
+        <h3>För skola &amp; kommun</h3>
+        <p>Jag kommer till er och håller workshops i spelutveckling med klassen. Vill ni nå flera skolor finns ett kommunpaket. Allt kopplat till Lgr22, inom teknik och bild.</p>
         <ul>
           <li>Workshops i Scratch &amp; Roblox Studio, bokas via Kulan</li>
-          <li>Julkalendrar i programmering med pedagogstöd 🎄</li>
+          <li>Kommunpaket med en halvdag för lärarna</li>
           <li>Föreläsningar för elever och pedagoger</li>
         </ul>
-        <a class="aud-link" href="#skolan">Läs mer för skolan →</a>
+        <a class="aud-link" href="boka.html">Se paketen →</a>
       </div>
     </div>
   </div>
@@ -851,7 +886,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
     <div class="alder">
       <h3>Vilken passar mitt barn? 👇</h3>
       <div class="alder-grid">
-        <a href="julkalendrar.html"><b>5–7 år</b><span>ScratchJr på surfplatta, t.ex. julkalendern Tomtens julsaga</span></a>
+        <a href="boka.html"><b>5–7 år</b><span>ScratchJr på surfplatta, på workshop i skolan</span></a>
         <a href="aktuella-kurser.html#digitala-kurser"><b>7–9 år</b><span>Scratch med färgglada kodblock och de första egna spelen</span></a>
         <a href="aktuella-kurser.html#digitala-kurser"><b>10–15 år</b><span>Roblox Studio: riktig spelutveckling med Lua-kod</span></a>
         <a href="floating-code-cup.html"><b>8–15 år</b><span>Floating Code Cup: tävla hemifrån, gratis</span></a>
@@ -869,7 +904,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
 <!-- ================= SEKTION BÖRJAR: SKOLAN ================= -->
 <section id="skolan" class="skolan">
   <div class="wrap">
-    <span class="eyebrow">för skola, fritids &amp; bibliotek</span>
+    <span class="eyebrow">för skola, kommun &amp; bostadsbolag</span>
 
     <div class="kulan-banner">
       <div class="aud-emoji" aria-hidden="true">🏛️</div>
@@ -881,9 +916,9 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
       </div>
     </div>
 
-    <h2>Julkalendrar i programmering 🎄</h2>
-    <p style="max-width:38rem">Två digitala julkalendrar där barnen bygger något eget, lucka för lucka: <strong>Fånga julklapparna</strong> i Scratch (8–9 år) och <strong>Tomtens julsaga</strong> i ScratchJr (5–7 år). Video, dagens uppgift och pedagogstöd finns i varje lucka, och inga förkunskaper krävs av dig som pedagog.</p>
-    <p style="margin-top:1.4rem"><a class="btn btn-primary" href="julkalendrar.html">Se kalendrarna &amp; priser →</a></p>
+    <h2>Boka en kurs där barnen bygger egna spel 🎮</h2>
+    <p style="max-width:38rem">Jag kommer till er med ett färdigt upplägg i Scratch eller Roblox Studio: <strong>lovvecka</strong> för bostadsbolag och kommuner, <strong>workshop</strong> i klassrummet eller <strong>kommunpaket</strong> för flera skolor på en gång.</p>
+    <p style="margin-top:1.4rem"><a class="btn btn-primary" href="boka.html">Se paket &amp; lediga veckor →</a></p>
   </div>
 </section>
 <!-- ================= SEKTION SLUTAR: SKOLAN ================= -->
@@ -1025,7 +1060,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
 <footer>
   <div class="flyt">Flyt lugnt! 🌊</div>
   © 2026 Floating Code AB · Org.nr 559506-5433 · Stockholm<br>
-  <a href="aktuella-kurser.html" style="color:var(--mint)">Kurser</a> · <a href="julkalendrar.html" style="color:var(--mint)">Julkalendrar för skolan</a> · <a href="floating-code-cup.html" style="color:var(--mint)">Floating Code Cup</a> · <a href="https://discord.gg/XdJKcejZKn" style="color:var(--mint)" target="_blank" rel="noopener">Discord</a> · <a href="villkor.html" style="color:var(--mint)">Köpvillkor &amp; integritet</a>
+  <a href="aktuella-kurser.html" style="color:var(--mint)">Kurser</a> · <a href="boka.html" style="color:var(--mint)">Boka för skola &amp; kommun</a> · <a href="floating-code-cup.html" style="color:var(--mint)">Floating Code Cup</a> · <a href="https://discord.gg/XdJKcejZKn" style="color:var(--mint)" target="_blank" rel="noopener">Discord</a> · <a href="villkor.html" style="color:var(--mint)">Köpvillkor &amp; integritet</a>
 </footer>
 
 <script>
@@ -1069,26 +1104,13 @@ markeraAktiv();
 ========================================================= */
 const HANDELSER = [
   {
-    datum: "2026-12-16",
-    visadatum: ["1", "DEC"],
-    titel: "Julkalendrar för skola och fritids",
-    emoji: "🎁",
-    text: "Två digitala julkalendrar i programmering för skola, fritids och bibliotek. Lucka 1 öppnar 1 december, och licensen gäller hela skolan.",
-    nedrakning: { till: "2026-12-01", text: "till lucka 1" },
-    lank: "julkalendrar.html",
-    lanktext: "Se kalendrarna & priser →"
-  },
-  {
-    datum: "2027-01-29",
-    visadatum: ["29", "JAN"],   // valfritt: visas i stället för dag + månad
-    titel: "Floating Code Cup 2027: temat släpps 29 januari",
-    emoji: "🏆",
-    text: "Sveriges spelutvecklingstävling i Roblox Studio för barn 8–15 år. Anmälan är öppen nu. Det är gratis, och man tävlar hemifrån var man än bor.",
-    nedrakning: { till: "2027-01-29", text: "till temat" },
-    lank: "https://forms.gle/tF7uAgk39r8CFeTx8",
-    lanktext: "Anmäl ditt barn →",
-    lank2: "floating-code-cup.html",
-    lanktext2: "Läs mer om Cupen →"
+    datum: "2027-06-30",
+    visadatum: ["LOV", "2027"],
+    titel: "Boka sommarlov och höstlov 2027",
+    emoji: "☀️",
+    text: "Lovveckor där 20 barn bygger varsitt spel, för bostadsbolag och kommuner.",
+    lank: "boka.html",
+    lanktext: "Se lediga veckor →"
   },
   {
     datum: "2027-04-06",
@@ -1102,6 +1124,14 @@ const HANDELSER = [
 ];
 
 /* ---- Nedanför behöver du inte ändra något ---- */
+(function(){
+  const el = document.getElementById("cup-ned");
+  if (!el) return;
+  const idag = new Date(); idag.setHours(0,0,0,0);
+  const kvar = Math.round((new Date(el.dataset.tema + "T00:00:00") - idag) / 86400000);
+  if (kvar > 0) el.textContent = "⏳ " + (kvar === 1 ? "1 dag" : kvar + " dagar") + " till temat";
+  else if (kvar === 0) el.textContent = "🎉 Temat släpps i dag!";
+})();
 (function(){
   const b = document.getElementById("sasong");
   if (!b) return;

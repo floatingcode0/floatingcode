@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  BOKA – Floating Code
+  Sidan för bostadsbolag, skolor och kommuner.
+
+  • PAKET: ändra texten i de tre korten under "TRE PAKET".
+    Bara workshopen visar pris, eftersom det redan står i Kulan.
+  • LEDIGA VECKOR: när en vecka är såld, ta bort dess rad i
+    listan <ul class="veckor">.
+  • Knapparna öppnar ett färdigt mejl till info@floatingcode.se.
+========================================================== -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka lovkurs, workshop eller kommunpaket i spelutveckling | Floating Code</title>
+<link rel="canonical" href="https://floatingcode.se/boka.html">
+<meta name="description" content="Barn bygger egna spel i Scratch och Roblox Studio. Lovveckor för bostadsbolag, workshops för skolan och paket för kommuner. Se lediga veckor 2027.">
+<meta property="og:title" content="Boka en kurs där barnen bygger egna spel | Floating Code">
+<meta property="og:description" content="Lovveckor för bostadsbolag, workshops för skolan och paket för kommuner. Se lediga veckor 2027.">
+<meta property="og:image" content="https://floatingcode.se/logga.png">
+<meta property="og:url" content="https://floatingcode.se/boka.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logga.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1D2A4D;
+  --navy-deep:#141F3B;
+  --ink:#2A3757;
+  --mint:#4FC3AB;
+  --mint-strong:#2FA98F;
+  --mint-soft:#DFF5EF;
+  --lavender:#9F84DE;
+  --lavender-strong:#7E5FC7;
+  --lavender-soft:#EFE9FB;
+  --bg:#F7FBFA;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow:0 8px 28px rgba(29,42,77,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.65;font-size:17px;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;color:var(--navy);line-height:1.2}
+a{color:var(--lavender-strong)}
+img{max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{
+  position:sticky;top:0;z-index:50;background:rgba(247,251,250,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,42,77,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1060px;margin:0 auto;padding:0 22px}
+.logo{
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;
+  color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:.5rem;
+}
+.logo img{height:40px;width:auto;object-fit:contain}
+.nav a.back{font-weight:800;color:var(--lavender-strong);text-decoration:none;font-size:.95rem}
+.hero{
+  padding:56px 0 40px;text-align:center;
+  background:
+    radial-gradient(500px 300px at 85% 0%, var(--lavender-soft) 0%, transparent 65%),
+    radial-gradient(500px 300px at 10% 100%, var(--mint-soft) 0%, transparent 65%),
+    var(--bg);
+}
+.hero h1{font-size:clamp(1.8rem,5.4vw,2.7rem);font-weight:600;max-width:20ch;margin:0 auto}
+.hero p{max-width:34rem;margin:1rem auto 0}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--mint-strong);
+  display:block;margin-bottom:.6rem;
+}
+.eyebrow::before{content:"-- ";opacity:.6}
+.vagval{display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:1.6rem}
+.vagval .btn{border:2px solid var(--navy);padding:.7rem 1.3rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
+  text-decoration:none;background:var(--navy);color:#fff;
+  box-shadow:0 6px 18px rgba(29,42,77,.25);transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.faq summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn-ljus{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.bevis{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;margin-top:1.8rem;font-size:.92rem;color:#56627F}
+.bevis strong{color:var(--navy);font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+
+main{padding:44px 0 70px}
+section.block{margin-bottom:3.2rem;scroll-margin-top:84px}
+section.block > h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:.4rem}
+section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
+
+/* De tre paketen */
+.paket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media(max-width:900px){.paket-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.paket{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  border-top:6px solid var(--mint);overflow:hidden;display:flex;flex-direction:column;
+}
+.paket.lav{border-top-color:var(--lavender)}
+.paket.navy{border-top-color:var(--navy)}
+.paket img{width:100%;height:180px;object-fit:cover;display:block}
+.paket-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.tagg{
+  align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  padding:.25rem .7rem;border-radius:999px;background:var(--mint-soft);color:#1F7F6B;margin-bottom:.8rem;
+}
+.lav .tagg{background:var(--lavender-soft);color:var(--lavender-strong)}
+.navy .tagg{background:#E7EBF6;color:var(--navy)}
+.paket h3{font-size:1.25rem;margin-bottom:.4rem}
+.paket p{font-size:.98rem}
+.paket ul.punkter{list-style:none;margin:.9rem 0 1.1rem}
+.paket ul.punkter li{font-size:.95rem;padding-left:1.2rem;position:relative;margin-bottom:.4rem}
+.paket ul.punkter li::before{content:"▸";position:absolute;left:0;color:var(--lavender-strong)}
+.lediga{background:var(--mint-soft);border-radius:16px;padding:.8rem 1rem;margin:0 0 1.2rem}
+.lediga b{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);display:block;font-size:.95rem;margin-bottom:.2rem}
+.lediga ul{list-style:none}
+.lediga li{font-size:.93rem;font-weight:700;color:var(--navy)}
+.paket-fot{margin-top:auto}
+.paket .pris{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.45rem;color:var(--navy);margin-bottom:.8rem;line-height:1.2}
+.paket .pris small{font-size:.8rem;font-weight:600;color:#6B7695;font-family:'Nunito',sans-serif}
+
+/* Så går det till */
+.steg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;list-style:none;counter-reset:steg;margin-top:1.2rem}
+@media(max-width:900px){.steg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steg{grid-template-columns:1fr}}
+.steg li{
+  counter-increment:steg;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.2rem 1.3rem;font-size:.95rem;
+}
+.steg li::before{
+  content:counter(steg);display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:.6rem;
+}
+.steg b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.05rem}
+
+/* Det här har jag gjort */
+.gjort{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  display:grid;grid-template-columns:.8fr 1.2fr;margin-top:1.2rem;
+}
+@media(max-width:760px){.gjort{grid-template-columns:1fr}}
+.gjort img{width:100%;height:100%;min-height:260px;max-height:440px;object-fit:cover;object-position:center 28%;display:block}
+@media(max-width:760px){.gjort img{max-height:300px}}
+.gjort-text{padding:1.6rem 1.7rem;align-self:center}
+.gjort-text ul{list-style:none;margin-top:.9rem}
+.gjort-text li{font-size:.97rem;padding:.5rem 0 .5rem 1.4rem;position:relative;border-bottom:1px solid rgba(29,42,77,.08)}
+.gjort-text li:last-child{border-bottom:none}
+.gjort-text li::before{content:"▸";position:absolute;left:0;color:var(--mint-strong)}
+
+/* På gång */
+.snart{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.2rem}
+@media(max-width:760px){.snart{grid-template-columns:1fr}}
+.snart-kort{background:var(--lavender-soft);border-radius:var(--radius);padding:1.4rem 1.5rem;display:flex;flex-direction:column;scroll-margin-top:84px}
+.snart-kort .tagg{background:#fff;color:var(--lavender-strong)}
+.snart-kort h3{font-size:1.15rem;margin-bottom:.35rem}
+.snart-kort p{font-size:.97rem;margin-bottom:.8rem}
+.snart-kort a{font-weight:800;margin-top:auto}
+
+section.faq > h2{margin-bottom:1rem}
+.faq details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:.8rem;padding:1rem 1.3rem}
+.faq summary{cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.05rem}
+.faq details p{margin-top:.6rem;font-size:.97rem}
+
+.tips-ruta{
+  background:linear-gradient(120deg,var(--lavender-strong) 0%,var(--lavender) 60%,var(--mint) 130%);
+  border-radius:var(--radius);padding:1.6rem 1.8rem;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+}
+.tips-ruta p{margin:0;max-width:34rem}
+.tips-ruta .btn{background:#fff;color:var(--lavender-strong);box-shadow:0 8px 22px rgba(20,31,59,.25)}
+
+footer{
+  background:var(--navy-deep);color:#9FB0D6;text-align:center;
+  padding:2.2rem 22px;font-size:.92rem;
+}
+footer .flyt{
+  font-family:'Fredoka',sans-serif;color:var(--mint);font-size:1.15rem;margin-bottom:.4rem;
+}
+footer a{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">
+      <img src="maskot.png" alt="Floating Code">
+      <span>Floating Code</span>
+    </a>
+    <a class="back" href="index.html">← Till startsidan</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">för bostadsbolag, skola och kommun</span>
+    <h1>Boka en kurs där barnen bygger egna spel 🎮</h1>
+    <p>Jag kommer till er med ett färdigt upplägg i Scratch eller Roblox Studio. Barnen går hem med ett spel som de har gjort själva.</p>
+    <div class="vagval">
+      <a class="btn" data-amne="Vi vill boka ett samtal" href="mailto:info@floatingcode.se">Boka ett samtal</a>
+      <a class="btn btn-ljus" href="#paket">Se paketen</a>
+    </div>
+    <div class="bevis">
+      <div><strong>300+</strong> barn på kurser och mässor 2026</div>
+      <div><strong>10 år</strong> som pedagog, legitimerad lärare</div>
+      <div><strong>Kulan</strong> · med i Stockholms stads kulturutbud</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ TRE PAKET ============ -->
+    <section class="block" id="paket">
+      <h2>Tre paket</h2>
+      <p class="ingress">Skriv ungefär hur många barn det gäller, så får du ett förslag med fast pris. Passar inget av paketen hittar vi ett eget upplägg.</p>
+      <div class="paket-grid">
+
+        <!-- PAKET 1: LOVVECKA -->
+        <div class="paket">
+          <img src="foto/roblox-studio.webp" alt="Ett barn bygger ett eget spel i Roblox Studio" width="1400" height="856">
+          <div class="paket-body">
+            <span class="tagg">bostadsbolag &amp; kommun</span>
+            <h3>Lovvecka</h3>
+            <p>Fem dagar på lovet där 20 barn bygger varsitt spel, hemma i ert område.</p>
+            <ul class="punkter">
+              <li>Två grupper med tio barn, två timmar var per dag</li>
+              <li>Roblox Studio för 10 till 15 år, eller Scratch för 7 till 9 år</li>
+              <li>Sista dagen visar barnen sina spel för familj och vänner</li>
+            </ul>
+            <div class="lediga">
+              <b>Lediga veckor 2027</b>
+              <!-- Ta bort raden när veckan är såld -->
+              <ul class="veckor">
+                <li>28 juni till 2 juli</li>
+                <li>9 till 13 augusti</li>
+                <li>1 till 5 november, höstlovet</li>
+              </ul>
+            </div>
+            <div class="paket-fot">
+              <a class="btn" data-amne="Lovvecka 2027" href="mailto:info@floatingcode.se">Få förslag och pris</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAKET 2: WORKSHOP -->
+        <div class="paket lav">
+          <img src="foto/scratchjr.webp" alt="Två barn programmerar tillsammans i ScratchJr på surfplatta" width="1400" height="856">
+          <div class="paket-body">
+            <span class="tagg">skola &amp; fritids</span>
+            <h3>Workshop i klassrummet</h3>
+            <p>Tre timmar där eleverna ritar figurer, bygger miljöer och gör ett eget spel.</p>
+            <ul class="punkter">
+              <li>ScratchJr eller Scratch, förskoleklass till åk&nbsp;6</li>
+              <li>Roblox Studio, åk&nbsp;4 till&nbsp;9</li>
+              <li>Kopplat till Lgr22 i teknik och bild</li>
+              <li>Skolor i Stockholms stad bokar <a href="https://kulan.stockholm/kulturaktorer/floating-code/" target="_blank" rel="noopener">via Kulan</a></li>
+            </ul>
+            <div class="paket-fot">
+              <p class="pris">från 12&nbsp;000&nbsp;kr <small>per klass, ex. moms</small></p>
+              <a class="btn" data-amne="Workshop i klassrummet" href="mailto:info@floatingcode.se">Fråga om en dag</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAKET 3: KOMMUNPAKET -->
+        <div class="paket navy">
+          <img src="foto/forelasning.webp" alt="Angelica föreläser i en hörsal full av barn som räcker upp handen" width="1400" height="856">
+          <div class="paket-body">
+            <span class="tagg">kommun &amp; friskolekoncern</span>
+            <h3>Kommunpaket</h3>
+            <p>För er som vill nå flera skolor på en gång, och få med lärarna.</p>
+            <ul class="punkter">
+              <li>Fyra workshopdagar på de skolor ni väljer</li>
+              <li>En halvdag för lärarna, inga förkunskaper krävs</li>
+              <li>Skollicens i Scratch till alla kommunens skolor, planerad till höstterminen 2027</li>
+            </ul>
+            <div class="paket-fot">
+              <a class="btn" data-amne="Kommunpaket" href="mailto:info@floatingcode.se">Få förslag och pris</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SÅ GÅR DET TILL ============ -->
+    <section class="block" id="sa-gar-det-till">
+      <h2>Så går det till</h2>
+      <ol class="steg">
+        <li><b>Vi pratar</b> Mejla några rader, så bestämmer vi en tid.</li>
+        <li><b>Du får en offert</b> Med datum, innehåll och fast pris.</li>
+        <li><b>Barnen bygger</b> Jag leder kursen. Ni ordnar lokal och datorer.</li>
+        <li><b>Alla får spela</b> Vi avslutar med att barnen testar varandras spel.</li>
+      </ol>
+    </section>
+
+    <!-- ============ DET HÄR HAR JAG GJORT ============ -->
+    <section class="block" id="uppdrag">
+      <h2>Det här har jag gjort</h2>
+      <div class="gjort">
+        <img src="foto/angelica-monter.webp" alt="Angelica i Floating Codes monter på Bricks and Games" loading="lazy" width="1400" height="1867">
+        <div class="gjort-text">
+          <p>Hej, jag heter Angelica! Jag är legitimerad lärare och har lärt barn att skapa med teknik i tio år, bland annat på Tekniska museet och Kodcentrum.</p>
+          <ul>
+            <li><strong>Stockholmshem:</strong> sportlovskurs i spelskapande</li>
+            <li><strong>Code Summer Camp:</strong> workshop för 90 barn i Linköping</li>
+            <li><strong>Stockholms stad:</strong> två workshops i kulturutbudet Kulan</li>
+            <li><strong>Bokmässan 2026:</strong> barnens egna spel i Dataspelsbranschens monter</li>
+            <li><strong>Floating Code Cup 2026:</strong> över 100 barn tävlade</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PÅ GÅNG ============ -->
+    <section class="block" id="pa-gang">
+      <h2>På gång för skolan</h2>
+      <div class="snart">
+        <div class="snart-kort" id="skollicens">
+          <span class="tagg">planerad till hösten 2027</span>
+          <h3>Skollicens i Scratch</h3>
+          <p>Sex färdiga lektioner för åk&nbsp;4 till&nbsp;6 med film, elevuppgift och lärarhandledning. Jag söker två klasser som vill testa gratis i vår.</p>
+          <a data-amne="Vi vill testa skollicensen" href="mailto:info@floatingcode.se">Anmäl din klass →</a>
+        </div>
+        <div class="snart-kort" id="julkalender">
+          <span class="tagg">december</span>
+          <h3>Julkalender för skolan 🎄</h3>
+          <p>En lucka per skoldag i Scratch eller ScratchJr, med film och uppgift. Vill ni ha den i december 2027? Skriv upp er, så hör jag av mig när den går att beställa.</p>
+          <a data-amne="Julkalendern 2027" href="mailto:info@floatingcode.se">Skriv upp oss →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VANLIGA FRÅGOR ============ -->
+    <section class="block faq" id="fragor">
+      <h2>Vanliga frågor</h2>
+      <details>
+        <summary>Vad kostar det?</summary>
+        <p>En workshop kostar från 12&nbsp;000&nbsp;kr exklusive moms. För lovveckor och kommunpaket beror priset på hur många barn och dagar det blir och vem som ordnar datorerna. Skriv några rader, så får ni ett fast pris.</p>
+      </details>
+      <details>
+        <summary>Vad behöver vi ordna?</summary>
+        <p>En lokal med wifi och en dator per barn. <b>Roblox Studio</b> kräver Windows eller Mac. <b>Scratch</b> fungerar även på Chromebook och surfplatta, och <b>ScratchJr</b> på surfplatta.</p>
+      </details>
+      <details>
+        <summary>Behöver barnen kunna något innan?</summary>
+        <p>Nej. Upplägget är gjort för nybörjare och visar allt steg för steg.</p>
+      </details>
+      <details>
+        <summary>Är Roblox tryggt?</summary>
+        <p>Barnen bygger i Roblox Studio och går inte runt i andras spel. Jag är med hela tiden. Jag föreläser också för föräldrar och pedagoger om hur Roblox fungerar.</p>
+      </details>
+      <details>
+        <summary>Kommer du till oss utanför Stockholm?</summary>
+        <p>Ja. Resan räknas in i offerten, så att ni ser hela priset på en gång.</p>
+      </details>
+      <details>
+        <summary>Hur betalar vi?</summary>
+        <p>Mot faktura. För lovveckor och kommunpaket fakturerar jag 30 procent när datumet är bokat och resten när vi är klara.</p>
+      </details>
+    </section>
+
+    <div class="tips-ruta">
+      <p><strong>Vill du veta mer? 💌</strong><br>Skriv ungefär när, var och hur många barn det gäller, så hör jag av mig.</p>
+      <a class="btn" data-amne="Vi vill boka ett samtal" href="mailto:info@floatingcode.se">Mejla mig</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="flyt">Flyt lugnt! 🌊</div>
+  Frågor? Mejla <a href="mailto:info@floatingcode.se">info@floatingcode.se</a><br>
+  <a href="index.html">Startsida</a> · <a href="aktuella-kurser.html">Kurser</a> · <a href="floating-code-cup.html">Floating Code Cup</a> · <a href="villkor.html">Köpvillkor &amp; integritet</a>
+</footer>
+
+<script>
+/* Knapparna öppnar ett färdigt mejl. Ämnet står i data-amne på varje knapp.
+   Fungerar skriptet inte öppnas ändå ett tomt mejl till rätt adress. */
+document.querySelectorAll('a[data-amne]').forEach(function(a){
+  var text = 'Hej Angelica!\r\n\r\n'
+    + 'Vi är (bolag, skola eller kommun): \r\n'
+    + 'Ungefär hur många barn: \r\n'
+    + 'När: \r\n'
+    + 'Telefon: \r\n';
+  a.href = 'mailto:info@floatingcode.se?subject=' + encodeURIComponent(a.dataset.amne)
+    + '&body=' + encodeURIComponent(text);
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
