@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  ROBLOX-KURSEN – Floating Code
+  En egen säljsida för Introduktion till Roblox Studio.
+  Kort adress att säga och länka till: floatingcode.se/roblox-kurs
+
+  • PRISET står på två ställen här, och på aktuella-kurser.html.
+    Ändra på alla tre, och i betallänken hos Stripe.
+  • KÖPKNAPPEN finns på två ställen. Länken är samma som på
+    aktuella-kurser.html.
+========================================================== -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox-kurs för barn 10–15 år: bygg ett eget spel | Floating Code</title>
+<link rel="canonical" href="https://floatingcode.se/roblox-kurs.html">
+<meta name="description" content="Digital kurs i Roblox Studio för nybörjare mellan 10 och 15 år. I sju korta filmer på svenska bygger barnet en egen hinderbana och skriver sin första kod. 595 kr.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Introduktion till Roblox Studio",
+  "description": "Digital kurs för barn 10–15 år. I sju korta filmer bygger barnet en egen obby i Roblox Studio, skriver sin första Lua-kod och publicerar spelet.",
+  "url": "https://floatingcode.se/roblox-kurs.html",
+  "inLanguage": "sv",
+  "educationalLevel": "Nybörjare",
+  "typicalAgeRange": "10-15",
+  "provider": { "@type": "Organization", "name": "Floating Code", "url": "https://floatingcode.se/" },
+  "offers": { "@type": "Offer", "price": "595", "priceCurrency": "SEK", "availability": "https://schema.org/InStock", "url": "https://floatingcode.se/roblox-kurs.html", "category": "Paid" },
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online" }
+}
+</script>
+<link rel="icon" type="image/png" href="logga.png">
+<meta property="og:title" content="Roblox-kurs för barn som vill bygga egna spel">
+<meta property="og:description" content="Sju korta filmer på svenska. Barnet bygger en egen hinderbana i Roblox Studio, hemma och i egen takt.">
+<meta property="og:image" content="https://floatingcode.se/foto/roblox-studio.webp">
+<meta property="og:url" content="https://floatingcode.se/roblox-kurs.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1D2A4D;
+  --navy-deep:#141F3B;
+  --ink:#2A3757;
+  --mint:#4FC3AB;
+  --mint-strong:#2FA98F;
+  --mint-soft:#DFF5EF;
+  --lavender:#9F84DE;
+  --lavender-strong:#7E5FC7;
+  --lavender-soft:#EFE9FB;
+  --bg:#F7FBFA;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow:0 8px 28px rgba(29,42,77,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.65;font-size:17px;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;color:var(--navy);line-height:1.2}
+a{color:var(--lavender-strong)}
+img{max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{
+  position:sticky;top:0;z-index:50;background:rgba(247,251,250,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,42,77,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1060px;margin:0 auto;padding:0 22px}
+.logo{
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;
+  color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:.5rem;
+}
+.logo img{height:40px;width:auto;object-fit:contain}
+.nav a.back{font-weight:800;color:var(--lavender-strong);text-decoration:none;font-size:.95rem}
+.hero{
+  padding:56px 0 40px;text-align:center;
+  background:
+    radial-gradient(500px 300px at 85% 0%, var(--lavender-soft) 0%, transparent 65%),
+    radial-gradient(500px 300px at 10% 100%, var(--mint-soft) 0%, transparent 65%),
+    var(--bg);
+}
+.hero h1{font-size:clamp(1.8rem,5.4vw,2.7rem);font-weight:600;max-width:20ch;margin:0 auto}
+.hero p{max-width:34rem;margin:1rem auto 0}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--mint-strong);
+  display:block;margin-bottom:.6rem;
+}
+.eyebrow::before{content:"-- ";opacity:.6}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
+  text-decoration:none;background:var(--navy);color:#fff;
+  box-shadow:0 6px 18px rgba(29,42,77,.25);transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.faq summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn-ljus{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+
+main{padding:44px 0 70px}
+section.block{margin-bottom:3.2rem;scroll-margin-top:84px}
+section.block > h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:.4rem}
+section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
+
+section.faq > h2{margin-bottom:1rem}
+.faq details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:.8rem;padding:1rem 1.3rem}
+.faq summary{cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.05rem}
+.faq details p{margin-top:.6rem;font-size:.97rem}
+
+
+footer{
+  background:var(--navy-deep);color:#9FB0D6;text-align:center;
+  padding:2.2rem 22px;font-size:.92rem;
+}
+footer .flyt{
+  font-family:'Fredoka',sans-serif;color:var(--mint);font-size:1.15rem;margin-bottom:.4rem;
+}
+footer a{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+
+/* ---- Kurssidan ---- */
+.hero{text-align:left;padding:48px 0 44px}
+.hero-rad{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.hero h1{margin:0;max-width:none}
+.hero p{margin:1rem 0 0}
+.pris{margin-top:1.3rem;color:#56627F;font-size:.95rem}
+.pris b{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.6rem;margin-right:.45rem}
+.kopknapp{font-size:1.1rem;padding:.85rem 1.9rem;margin-top:.9rem}
+.film{position:relative;aspect-ratio:16/9;background:var(--navy);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.under{font-size:.88rem;color:#56627F;margin-top:.6rem;text-align:center}
+@media(max-width:820px){.hero{padding:34px 0 36px}.hero-rad{grid-template-columns:1fr;gap:1.8rem}}
+.rutor{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.rutor li{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:.9rem .8rem 1.1rem;text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);line-height:1.25}
+.rutor svg{display:block;width:100%;max-width:210px;margin:0 auto .3rem}
+@media(max-width:620px){.rutor{grid-template-columns:1fr 1fr;gap:.8rem}.rutor li{font-size:.98rem}}
+.filmer{list-style:none;counter-reset:f;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:.5rem 1.5rem;margin-top:1.3rem}
+.filmer li{counter-increment:f;position:relative;padding:.85rem 0 .85rem 3.1rem;border-bottom:1px solid rgba(29,42,77,.1);line-height:1.5}
+.filmer li:last-child{border-bottom:0}
+.filmer li::before{content:counter(f);position:absolute;left:0;top:.95rem;width:34px;height:34px;border-radius:50%;background:var(--mint-soft);color:#1F7F6B;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600}
+@media(min-width:821px){.filmer{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:2.6rem}.filmer li:nth-child(4){border-bottom:0}}
+.filmer b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.06rem}
+.tva{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:760px){.tva{grid-template-columns:1fr}}
+.kort{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:6px solid var(--mint);padding:1.4rem 1.5rem 1.5rem}
+.kort.lav{border-top-color:var(--lavender)}
+.kort h2{font-size:1.3rem;margin-bottom:.7rem}
+.kort ul{list-style:none}
+.kort li{position:relative;padding:.32rem 0 .32rem 1.7rem;line-height:1.5}
+.kort li::before{content:"✓";position:absolute;left:0;color:#1F7F6B;font-weight:800}
+.kort.lav li::before{content:"▸";color:var(--lavender-strong)}
+.vem{display:flex;gap:1.3rem;align-items:center}
+.vem p{max-width:44rem}
+.vem img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+@media(max-width:520px){.vem{align-items:flex-start;gap:1rem}.vem img{width:72px;height:72px}}
+.slut{background:linear-gradient(135deg,var(--lavender-strong) 0%,var(--navy) 100%);color:#EFE9FB;border-radius:var(--radius);padding:2rem 1.8rem;text-align:center}
+section.slut > h2{color:#fff;font-size:clamp(1.4rem,4vw,1.8rem);margin-bottom:.3rem}
+.slut .pris,.slut .pris b{color:#fff}
+.slut .btn{background:#F5C24B;color:var(--navy)}
+.slut p.prova{margin-top:1.1rem;font-size:.95rem}
+.slut a:not(.btn){color:#fff;font-weight:700}
+.liten{font-size:.86rem;color:#56627F;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">
+      <img src="maskot.png" alt="Floating Code">
+      <span>Floating Code</span>
+    </a>
+    <a class="back" href="index.html">← Till startsidan</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-rad">
+    <div>
+      <span class="eyebrow">digital kurs · 10–15 år · nybörjare</span>
+      <h1>Roblox-kurs för barn som vill bygga egna spel</h1>
+      <p>Ditt barn bygger en egen hinderbana i Roblox Studio, från första klossen till mål med konfetti. Sju korta filmer på svenska, hemma och i egen takt.</p>
+      <p class="pris"><b>595 kr</b>inkl. moms · tillgång direkt</p>
+      <a class="btn kopknapp" href="https://buy.stripe.com/5kQbJ13Ba68r3KWbri8ww04">Köp kursen</a>
+    </div>
+    <div>
+      <div class="film"><iframe src="https://player.vimeo.com/video/1239070953?dnt=1&title=0&byline=0&portrait=0" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Smakprov ur Roblox-kursen"></iframe></div>
+      <p class="under">Smakprov ur kursen</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="block">
+      <h2>Det här bygger barnet</h2>
+      <p class="ingress">En hinderbana kallas obby i Roblox. Man ska ta sig från start till mål utan att nudda lavan. Barnet bygger allt själv:</p>
+      <ul class="rutor">
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="55.8,62.0 100.0,87.5 100.0,95.0 55.8,69.5" fill="#4FC3AB"/><polygon points="144.2,62.0 100.0,87.5 100.0,95.0 144.2,69.5" fill="#2FA98F"/><polygon points="100.0,36.5 144.2,62.0 100.0,87.5 55.8,62.0" fill="#8FE3D0"/><path d="M100.0 60.5V14.5" stroke="#1D2A4D" stroke-width="3.4" stroke-linecap="round"/><path d="M100.0 14.5l27 8.5-27 8.5z" fill="#7E5FC7"/></svg>Start-platta</li>
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="25.9,86.0 48.0,98.8 48.0,105.5 25.9,92.8" fill="#4FC3AB"/><polygon points="70.1,86.0 48.0,98.8 48.0,105.5 70.1,92.8" fill="#2FA98F"/><polygon points="48.0,73.2 70.1,86.0 48.0,98.8 25.9,86.0" fill="#8FE3D0"/><polygon points="77.9,68.0 100.0,80.8 100.0,87.5 77.9,74.8" fill="#9F84DE"/><polygon points="122.1,68.0 100.0,80.8 100.0,87.5 122.1,74.8" fill="#7E5FC7"/><polygon points="100.0,55.2 122.1,68.0 100.0,80.8 77.9,68.0" fill="#CDBBF4"/><polygon points="129.9,46.0 152.0,58.8 152.0,65.5 129.9,52.8" fill="#4FC3AB"/><polygon points="174.1,46.0 152.0,58.8 152.0,65.5 174.1,52.8" fill="#2FA98F"/><polygon points="152.0,33.2 174.1,46.0 152.0,58.8 129.9,46.0" fill="#8FE3D0"/><path d="M52 72Q72 28 95 56" fill="none" stroke="#1D2A4D" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/><path d="M104 54Q124 8 147 34" fill="none" stroke="#1D2A4D" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 6"/></svg>Plattformar att hoppa på</li>
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="50.6,61.0 100.0,89.5 100.0,97.0 50.6,68.5" fill="#F2603C"/><polygon points="149.4,61.0 100.0,89.5 100.0,97.0 149.4,68.5" fill="#C9421F"/><polygon points="100.0,32.5 149.4,61.0 100.0,89.5 50.6,61.0" fill="#FF9466"/><ellipse cx="96.1" cy="48.2" rx="5.5" ry="3.2" fill="#FFD36B"/><ellipse cx="118.2" cy="56.5" rx="4.0" ry="2.3" fill="#FFD36B"/><ellipse cx="94.8" cy="65.5" rx="6.2" ry="3.6" fill="#FFD36B"/><ellipse cx="113.0" cy="70.0" rx="3.5" ry="2.0" fill="#FFD36B"/><ellipse cx="80.5" cy="61.8" rx="3.8" ry="2.2" fill="#FFD36B"/><path d="M80 46q-6-7 0-13t0-13" fill="none" stroke="#F2603C" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M100 40q-6-7 0-13t0-13" fill="none" stroke="#F2603C" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M120 46q-6-7 0-13t0-13" fill="none" stroke="#F2603C" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>Lava att akta sig för</li>
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="36.1,60.5 66.0,77.8 66.0,84.5 36.1,67.2" fill="#9F84DE"/><polygon points="95.9,60.5 66.0,77.8 66.0,84.5 95.9,67.2" fill="#7E5FC7"/><polygon points="66.0,43.2 95.9,60.5 66.0,77.8 36.1,60.5" fill="#CDBBF4"/><polygon points="104.1,60.5 134.0,77.8 134.0,84.5 104.1,67.2" fill="#EFE9FB" stroke="#9F84DE" stroke-width="2.4" stroke-dasharray="5 5" stroke-linejoin="round"/><polygon points="163.9,60.5 134.0,77.8 134.0,84.5 163.9,67.2" fill="#EFE9FB" stroke="#9F84DE" stroke-width="2.4" stroke-dasharray="5 5" stroke-linejoin="round"/><polygon points="134.0,43.2 163.9,60.5 134.0,77.8 104.1,60.5" fill="#EFE9FB" stroke="#9F84DE" stroke-width="2.4" stroke-dasharray="5 5" stroke-linejoin="round"/></svg>Plattor som försvinner</li>
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="53.2,61.5 100.0,88.5 100.0,96.0 53.2,69.0" fill="#4AA3DF"/><polygon points="146.8,61.5 100.0,88.5 100.0,96.0 146.8,69.0" fill="#2F7FB8"/><polygon points="100.0,34.5 146.8,61.5 100.0,88.5 53.2,61.5" fill="#8FD0F6"/><polyline points="82.5,64.9 103.9,63.8 105.8,51.4" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="94.2,71.6 115.6,70.5 117.5,58.1" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 58h18" stroke="#4AA3DF" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M12 70h20" stroke="#4AA3DF" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M24 82h14" stroke="#4AA3DF" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>En snabbplatta</li>
+        <li><svg viewBox="0 0 200 120" role="img" aria-hidden="true" focusable="false"><polygon points="55.8,72.0 100.0,97.5 100.0,105.0 55.8,79.5" fill="#F5C24B"/><polygon points="144.2,72.0 100.0,97.5 100.0,105.0 144.2,79.5" fill="#D19E22"/><polygon points="100.0,46.5 144.2,72.0 100.0,97.5 55.8,72.0" fill="#FFE08A"/><rect x="58" y="31.4" width="8.5" height="5.4" rx="1.4" fill="#7E5FC7" transform="rotate(20 62 34)"/><rect x="74" y="17.4" width="8.5" height="5.4" rx="1.4" fill="#F2603C" transform="rotate(-25 78 20)"/><rect x="90" y="31.4" width="8.5" height="5.4" rx="1.4" fill="#4FC3AB" transform="rotate(40 94 34)"/><rect x="104" y="11.4" width="8.5" height="5.4" rx="1.4" fill="#F5C24B" transform="rotate(10 108 14)"/><rect x="118" y="29.4" width="8.5" height="5.4" rx="1.4" fill="#7E5FC7" transform="rotate(-35 122 32)"/><rect x="134" y="17.4" width="8.5" height="5.4" rx="1.4" fill="#4AA3DF" transform="rotate(25 138 20)"/><rect x="66" y="47.4" width="8.5" height="5.4" rx="1.4" fill="#4FC3AB" transform="rotate(-15 70 50)"/><rect x="128" y="43.4" width="8.5" height="5.4" rx="1.4" fill="#F2603C" transform="rotate(30 132 46)"/><rect x="96" y="43.4" width="8.5" height="5.4" rx="1.4" fill="#4AA3DF" transform="rotate(-30 100 46)"/></svg>Mål med konfetti</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Film för film</h2>
+      <p class="ingress">Filmerna är två till fyra minuter långa. Barnet pausar, bygger samma sak och går vidare när det känns bra.</p>
+      <ol class="filmer">
+        <li><b>Kom igång</b>Lär känna Roblox Studio, flyga runt med kameran och spara sitt spel.</li>
+        <li><b>Klossar, färg och material</b>Bygga med klossar och välja form, färg och material.</li>
+        <li><b>Första koden</b>Skriva sin första kod och göra en lavakloss som fungerar.</li>
+        <li><b>Bygg banan</b>Sätta ihop en bana med hopp, ramper och lava.</li>
+        <li><b>Plattor som försvinner</b>Koda en fälla som kommer och går. Här lär sig barnet vad en loop är.</li>
+        <li><b>Mål och snabbplatta</b>Koda konfetti i mål och en platta som ger extra fart.</li>
+        <li><b>Testa och publicera</b>Spela igenom banan, laga fel i koden och publicera spelet.</li>
+      </ol>
+    </section>
+
+    <section class="block tva">
+      <div class="kort">
+        <h2>Det här ingår</h2>
+        <ul>
+          <li>Sju filmer som ni kan se hur många gånger ni vill</li>
+          <li>Stegen i text till varje film</li>
+          <li>Koden att kopiera, med en förklaring rad för rad</li>
+          <li>Tips när något inte fungerar</li>
+          <li>Ett eget uppdrag efter varje film</li>
+          <li>Hjälp på mejl om ni fastnar</li>
+        </ul>
+      </div>
+      <div class="kort lav">
+        <h2>Bra att veta innan</h2>
+        <ul>
+          <li>Ni behöver en <strong>dator med Windows eller Mac</strong>. Det går inte på mobil, surfplatta eller Chromebook.</li>
+          <li>Roblox Studio och Roblox-kontot är gratis. I kursen finns en guide för dig som vuxen, som visar hur ni installerar.</li>
+          <li>Barnet behöver inte chatta eller spela med någon för att göra kursen. <a href="ar-roblox-sakert.html">Läs mer om trygghet på Roblox</a>.</li>
+          <li>Är barnet yngre än 10 år? Då passar <a href="aktuella-kurser.html#digitala-kurser">Scratch-kursen</a> bättre.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block kort vem">
+      <img src="profil.webp" alt="Angelica Lewenhagen" width="600" height="600" loading="lazy">
+      <p>Jag heter Angelica och är legitimerad lärare. I tio år har jag lärt barn att programmera och skapa spel. Undrar du något innan du köper? Mejla <a href="mailto:info@floatingcode.se">info@floatingcode.se</a>.</p>
+    </section>
+
+    <section class="block faq">
+      <h2>Vanliga frågor</h2>
+      <details>
+        <summary>Behöver mitt barn kunna något innan?</summary>
+        <p>Nej. Kursen är gjord för nybörjare och visar allt steg för steg.</p>
+      </details>
+      <details>
+        <summary>Hur får vi kursen?</summary>
+        <p>Direkt efter betalningen kommer du till en sida med din kurskod och länken till kursen. Du får också ett mejl.</p>
+      </details>
+      <details>
+        <summary>Kan kompisarna spela spelet?</summary>
+        <p>Ja. Barnet kan bjuda in upp till tio vänner i ungefär samma ålder. Roblox vill att barnet gör en ålderskontroll först, så gör det tillsammans. Ska spelet vara öppet för alla måste Roblox godkänna det först.</p>
+      </details>
+      <details>
+        <summary>Kan jag ångra köpet?</summary>
+        <p>Eftersom du får tillgång till kursen direkt upphör ångerrätten när köpet är genomfört (det godkänner du i kassan). Men fungerar något inte, hör av dig så löser vi det. Läs mer i <a href="villkor.html">köpvillkoren</a>.</p>
+      </details>
+    </section>
+
+    <section class="block slut">
+      <h2>Redo för första spelet?</h2>
+      <p class="pris"><b>595 kr</b>inkl. moms · tillgång direkt</p>
+      <a class="btn kopknapp" href="https://buy.stripe.com/5kQbJ13Ba68r3KWbri8ww04">Köp kursen</a>
+      <p class="prova">Vill ni prova först? <a href="https://forms.gle/MNNCKcmaanFLvzPh9" target="_blank" rel="noopener">Få en gratis introduktion via nyhetsbrevet</a>.</p>
+    </section>
+
+    <p class="liten">Efter kursen kan barnet vara med gratis i <a href="floating-code-cup.html">Floating Code Cup</a>. Floating Code är ett eget företag och inte en del av Roblox.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="flyt">Flyt lugnt! 🌊</div>
+  Frågor? Mejla <a href="mailto:info@floatingcode.se">info@floatingcode.se</a><br>
+  <a href="index.html">Startsida</a> · <a href="aktuella-kurser.html">Alla kurser</a> · <a href="boka.html">Boka för skola &amp; kommun</a> · <a href="floating-code-cup.html">Floating Code Cup</a> · <a href="villkor.html">Köpvillkor &amp; integritet</a>
+</footer>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
