@@ -446,6 +446,23 @@ header .wrap{max-width:1220px}
   color:var(--mint);font-weight:800;text-decoration:none;font-size:.85rem;text-align:center;
 }
 .jul-mer:hover{text-decoration:underline}
+/* Smal rad som står kvar när det stora kortet är dolt, 27 december till 31 oktober */
+.jul-rad{
+  margin-top:1.4rem;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:.9rem 1.2rem;display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.2rem;
+}
+.jul-rad[hidden]{display:none}
+.jul-rad-bilder{display:flex;gap:.45rem}
+.jul-rad-bilder .jul-lucka{width:58px;flex:none}
+.jul-rad p{margin:0;flex:1 1 15rem;font-size:.95rem;line-height:1.45}
+.jul-rad-lank{font-weight:800;font-size:.92rem}
+@media(max-width:600px){
+  .jul-rad{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;padding:.9rem 1rem}
+  .jul-rad-bilder{display:grid;grid-template-columns:repeat(2,46px);grid-row:1/3}
+  .jul-rad-bilder .jul-lucka{width:46px;border-radius:10px}
+  .jul-rad p{align-self:end}
+  .jul-rad-lank{align-self:start}
+}
 
 /* SKOLAN */
 .skolan{background:var(--mint-soft)}
@@ -772,6 +789,27 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
         <a class="jul-mer" href="https://www.tiktok.com/@floatingcode" target="_blank" rel="noopener">Se alla luckor på TikTok →</a>
       </div>
     </div>
+    <!-- JULKALENDERRADEN: visar vad som har gjorts utan att ta plats.
+         Den syns 27 december till 31 oktober, när det stora kortet ovan är dolt.
+         Varje bild går till sin lucka på TikTok, och länken går till profilen. -->
+    <div class="jul-rad" id="jul-rad" hidden>
+      <div class="jul-rad-bilder">
+        <a class="jul-lucka oppen" href="https://www.tiktok.com/@floatingcode/video/7713580044039392514" target="_blank" rel="noopener" aria-label="Lucka 1 på TikTok: gör marken till snö">
+          <picture><source srcset="julkalender/rad/lucka-01-still.webp" media="(prefers-reduced-motion: reduce)"><img src="julkalender/rad/lucka-01.webp" alt="" loading="lazy" width="132" height="132"></picture><span>1</span>
+        </a>
+        <a class="jul-lucka oppen" href="https://www.tiktok.com/@floatingcode/video/7715077503676697878" target="_blank" rel="noopener" aria-label="Lucka 10 på TikTok: låt det regna julklappar">
+          <picture><source srcset="julkalender/rad/lucka-10-still.webp" media="(prefers-reduced-motion: reduce)"><img src="julkalender/rad/lucka-10.webp" alt="" loading="lazy" width="132" height="132"></picture><span>10</span>
+        </a>
+        <a class="jul-lucka oppen" href="https://www.tiktok.com/@floatingcode/video/7715079823059733782" target="_blank" rel="noopener" aria-label="Lucka 15 på TikTok: rök ur skorstenen på iglon">
+          <picture><source srcset="julkalender/rad/lucka-15-still.webp" media="(prefers-reduced-motion: reduce)"><img src="julkalender/rad/lucka-15.webp" alt="" loading="lazy" width="132" height="132"></picture><span>15</span>
+        </a>
+        <a class="jul-lucka oppen" href="https://www.tiktok.com/@floatingcode/video/7715081494775057686" target="_blank" rel="noopener" aria-label="Lucka 19 på TikTok: lägg in bjällerklang">
+          <picture><source srcset="julkalender/rad/lucka-19-still.webp" media="(prefers-reduced-motion: reduce)"><img src="julkalender/rad/lucka-19.webp" alt="" loading="lazy" width="132" height="132"></picture><span>19</span>
+        </a>
+      </div>
+      <p><strong>Julkalendern 2026 🎄</strong><br>24 luckor med var sitt byggtips i Roblox Studio.</p>
+      <a class="jul-rad-lank" href="https://www.tiktok.com/@floatingcode" target="_blank" rel="noopener">Se alla luckor på TikTok →</a>
+    </div>
     <script>
     /* Under december visar luckrutorna dagens tre senaste luckor plus nasta,
        fortfarande last. Utanfor december star markeringen ovan kvar. */
@@ -779,9 +817,14 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
       var rutnat = document.getElementById('jul-luckor');
       if (!rutnat) return;
       var nu = new Date();
-      /* Kortet visas 1 november–26 december och döljer sig självt övrig tid. */
+      /* Kortet visas 1 november–26 december. Övrig tid visas den smala raden i stället. */
       var kort = rutnat.closest('.jul-card');
-      if (kort && (nu.getMonth() < 10 || (nu.getMonth() === 11 && nu.getDate() > 26))) { kort.style.display = 'none'; return; }
+      if (kort && (nu.getMonth() < 10 || (nu.getMonth() === 11 && nu.getDate() > 26))) {
+        kort.style.display = 'none';
+        var rad = document.getElementById('jul-rad');
+        if (rad) rad.hidden = false;
+        return;
+      }
       /* Nedräkning till lucka 1 (november) och dagens lucka (1–24 dec) */
       var ned = document.getElementById('jul-ned');
       if (ned) {
@@ -1173,6 +1216,12 @@ const HANDELSER = [
     // Inga händelser: dölj listan, och hela sektionen om inte TikTok-kortet visas
     lista.style.display = "none";
     const julkort = sektion.querySelector(".jul-card");
+    const julrad = document.getElementById("jul-rad");
+    if (julrad && !julrad.hidden){
+      // Bara julkalenderraden finns kvar: visa den utan rubriken "Aktuellt just nu"
+      sektion.querySelectorAll(".eyebrow, h2").forEach(e => e.style.display = "none");
+      return;
+    }
     if (!julkort || julkort.style.display === "none") sektion.style.display = "none";
     return;
   }

@@ -237,6 +237,9 @@ section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
 .faq summary{cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.05rem}
 .faq details p{margin-top:.6rem;font-size:.97rem}
 #live[hidden]{display:none}
+.sett-rad{display:block;background:var(--navy);color:#fff;text-align:center;text-decoration:none;padding:.85rem 1.2rem;font-size:1rem;line-height:1.4}
+.sett-rad[hidden]{display:none}
+.sett-rad strong{color:#9FE7D8;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -250,6 +253,16 @@ section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
     <a class="back" href="index.html">← Till startsidan</a>
   </div>
 </header>
+
+<!-- SETT-RADEN: rollupens QR-kod leder hit. Raden syns 6 till 30 april 2027,
+     så att den som skannar koden på SETT hittar rätt direkt. -->
+<a class="sett-rad" id="sett-rad" href="boka.html" hidden>🏫 Såg du oss på SETT? <strong>Boka en workshop till din klass →</strong></a>
+<script>
+(function(){
+  var rad = document.getElementById('sett-rad'), nu = new Date();
+  if (rad && nu >= new Date(2027, 3, 6) && nu < new Date(2027, 4, 1)) rad.hidden = false;
+})();
+</script>
 
 <section class="hero">
   <div class="wrap">
