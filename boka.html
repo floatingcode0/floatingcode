@@ -181,6 +181,28 @@ section.faq > h2{margin-bottom:1rem}
 .tips-ruta p{margin:0;max-width:34rem}
 .tips-ruta .btn{background:#fff;color:var(--lavender-strong);box-shadow:0 8px 22px rgba(20,31,59,.25)}
 
+/* Formuläret */
+.kontakt{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:6px solid var(--lavender);padding:1.7rem 1.8rem 1.8rem;max-width:760px;margin:0 auto;scroll-margin-top:84px}
+.kontakt h2{font-size:clamp(1.4rem,4vw,1.8rem);margin-bottom:.3rem}
+.kontakt form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;margin-top:1.2rem}
+.kontakt .hel{grid-column:1/-1}
+@media(max-width:620px){.kontakt{padding:1.4rem 1.2rem 1.5rem}.kontakt form{grid-template-columns:1fr}}
+.kontakt label{display:block;font-weight:800;color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+.kontakt label small{font-weight:600;color:#56627F}
+.kontakt input,.kontakt select,.kontakt textarea{width:100%;font:inherit;color:var(--ink);background:#FBFDFD;border:2px solid #C9D3E6;border-radius:14px;padding:.7rem .9rem;min-height:50px}
+.kontakt textarea{min-height:104px;resize:vertical;line-height:1.5}
+.kontakt select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D2A4D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.6rem}
+.kontakt input:focus,.kontakt select:focus,.kontakt textarea:focus{outline:3px solid var(--mint);outline-offset:1px;border-color:var(--navy)}
+.kontakt .fel{color:#A3264B;font-weight:700;font-size:.92rem;margin-top:.3rem}
+.kontakt .fel[hidden]{display:none}
+.kontakt .ogiltig{border-color:#A3264B}
+.kontakt .falla{position:absolute;left:-9999px}
+.kontakt button{border:0;cursor:pointer;font-size:1.05rem;padding:.85rem 2rem}
+.kontakt button[disabled]{opacity:.6;cursor:default}
+.kontakt .fin{font-size:.88rem;color:#56627F;margin-top:.8rem}
+.kontakt .tack{text-align:center;padding:1.6rem 0 .6rem}
+.kontakt .tack .stor{font-size:2.4rem;line-height:1.2}
+
 footer{
   background:var(--navy-deep);color:#9FB0D6;text-align:center;
   padding:2.2rem 22px;font-size:.92rem;
@@ -210,7 +232,7 @@ footer a{color:var(--mint)}
     <h1>Boka en kurs där barnen bygger egna spel 🎮</h1>
     <p>Jag kommer till er med ett färdigt upplägg i Scratch eller Roblox Studio. Barnen går hem med ett spel som de har gjort själva.</p>
     <div class="vagval">
-      <a class="btn" data-amne="Vi vill boka ett samtal" href="mailto:info@floatingcode.se">Boka ett samtal</a>
+      <a class="btn" data-arende="Ett första samtal" href="#kontakta">Boka ett samtal</a>
       <a class="btn btn-ljus" href="#paket">Se paketen</a>
     </div>
     <div class="bevis">
@@ -252,7 +274,7 @@ footer a{color:var(--mint)}
               </ul>
             </div>
             <div class="paket-fot">
-              <a class="btn" data-amne="Lovvecka 2027" href="mailto:info@floatingcode.se">Få förslag och pris</a>
+              <a class="btn" data-arende="Lovvecka" href="#kontakta">Få förslag och pris</a>
             </div>
           </div>
         </div>
@@ -272,7 +294,7 @@ footer a{color:var(--mint)}
             </ul>
             <div class="paket-fot">
               <p class="pris">från 12&nbsp;000&nbsp;kr <small>per klass, ex. moms</small></p>
-              <a class="btn" data-amne="Workshop i klassrummet" href="mailto:info@floatingcode.se">Fråga om en dag</a>
+              <a class="btn" data-arende="Workshop i klassrummet" href="#kontakta">Fråga om en dag</a>
             </div>
           </div>
         </div>
@@ -290,7 +312,7 @@ footer a{color:var(--mint)}
               <li>Skollicens i Scratch till alla kommunens skolor, planerad till höstterminen 2027</li>
             </ul>
             <div class="paket-fot">
-              <a class="btn" data-amne="Kommunpaket" href="mailto:info@floatingcode.se">Få förslag och pris</a>
+              <a class="btn" data-arende="Kommunpaket" href="#kontakta">Få förslag och pris</a>
             </div>
           </div>
         </div>
@@ -302,7 +324,7 @@ footer a{color:var(--mint)}
     <section class="block" id="sa-gar-det-till">
       <h2>Så går det till</h2>
       <ol class="steg">
-        <li><b>Vi pratar</b> Mejla några rader, så bestämmer vi en tid.</li>
+        <li><b>Vi pratar</b> Skriv några rader, så bestämmer vi en tid.</li>
         <li><b>Du får en offert</b> Med datum, innehåll och fast pris.</li>
         <li><b>Barnen bygger</b> Jag leder kursen. Ni ordnar lokal och datorer.</li>
         <li><b>Alla får spela</b> Vi avslutar med att barnen testar varandras spel.</li>
@@ -335,20 +357,20 @@ footer a{color:var(--mint)}
         <div class="snart-kort sett" id="sett" data-till="2027-04-07">
           <span class="tagg">6–7 april, Kistamässan</span>
           <h3>Vi ses på SETT, monter L:19 🏫</h3>
-          <p>Testa spel som barn har byggt och snurra kodhjulet. Du kan vinna en workshop till hela klassen. Vill du ha en egen tid i montern? Mejla mig, så bestämmer vi.</p>
-          <p class="sett-knappar"><a class="btn" href="https://my.easyfairs.com/registration-link/259334/6665834cde398d7469fd86fb3bc8ca33376cd74cd07b3bb31cb2c4a8e8a20680" target="_blank" rel="noopener">Hämta din gratisbiljett</a> <a data-amne="Boka en tid på SETT" href="mailto:info@floatingcode.se">Boka en tid med mig →</a></p>
+          <p>Testa spel som barn har byggt och snurra kodhjulet. Du kan vinna en workshop till hela klassen. Vill du ha en egen tid i montern? Skriv till mig, så bestämmer vi.</p>
+          <p class="sett-knappar"><a class="btn" href="https://my.easyfairs.com/registration-link/259334/6665834cde398d7469fd86fb3bc8ca33376cd74cd07b3bb31cb2c4a8e8a20680" target="_blank" rel="noopener">Hämta din gratisbiljett</a> <a data-arende="En tid i montern på SETT" href="#kontakta">Boka en tid med mig →</a></p>
         </div>
         <div class="snart-kort" id="skollicens">
           <span class="tagg">planerad till hösten 2027</span>
           <h3>Skollicens i Scratch</h3>
           <p>Sex färdiga lektioner för åk&nbsp;4 till&nbsp;6 med film, elevuppgift och lärarhandledning. Jag söker två klasser som vill testa gratis i vår.</p>
-          <a data-amne="Vi vill testa skollicensen" href="mailto:info@floatingcode.se">Anmäl din klass →</a>
+          <a data-arende="Testa skollicensen i Scratch" href="#kontakta">Anmäl din klass →</a>
         </div>
         <div class="snart-kort" id="julkalender">
           <span class="tagg">december</span>
           <h3>Julkalender för skolan 🎄</h3>
           <p>En lucka per skoldag i Scratch eller ScratchJr, med film och uppgift. Vill ni ha den i december 2027? Skriv upp er, så hör jag av mig när den går att beställa.</p>
-          <a data-amne="Julkalendern 2027" href="mailto:info@floatingcode.se">Skriv upp oss →</a>
+          <a data-arende="Julkalendern 2027" href="#kontakta">Skriv upp oss →</a>
         </div>
       </div>
     </section>
@@ -382,10 +404,63 @@ footer a{color:var(--mint)}
       </details>
     </section>
 
-    <div class="tips-ruta">
-      <p><strong>Vill du veta mer? 💌</strong><br>Skriv ungefär när, var och hur många barn det gäller, så hör jag av mig.</p>
-      <a class="btn" data-amne="Vi vill boka ett samtal" href="mailto:info@floatingcode.se">Mejla mig</a>
-    </div>
+    <!-- ============ FORMULÄRET ============
+         Alla knappar på sidan leder hit och väljer rätt ärende själva.
+         Svaren går till ett Google-formulär. Inställningen GOOGLE finns
+         i skriptet längst ner. Så länge den är tom öppnas ett färdigt mejl. -->
+    <section class="kontakt" id="kontakta">
+      <div id="kontakt-fore">
+        <h2>Berätta vad ni vill göra</h2>
+        <p>Fyll i det du vet, så får du ett förslag. Du binder dig inte till något.</p>
+        <form id="kontakt-form" novalidate>
+          <div class="hel">
+            <label for="k-arende">Vad gäller det?</label>
+            <select id="k-arende" name="arende">
+              <option>Ett första samtal</option>
+              <option>Lovvecka</option>
+              <option>Workshop i klassrummet</option>
+              <option>Kommunpaket</option>
+              <option>En tid i montern på SETT</option>
+              <option>Testa skollicensen i Scratch</option>
+              <option>Julkalendern 2027</option>
+            </select>
+          </div>
+          <div>
+            <label for="k-namn">Ditt namn</label>
+            <input id="k-namn" name="namn" autocomplete="name" required>
+            <p class="fel" id="k-namn-fel" hidden>Skriv ditt namn.</p>
+          </div>
+          <div>
+            <label for="k-org">Skola, kommun eller företag</label>
+            <input id="k-org" name="org" autocomplete="organization" required>
+            <p class="fel" id="k-org-fel" hidden>Skriv var du arbetar.</p>
+          </div>
+          <div>
+            <label for="k-epost">E-post</label>
+            <input id="k-epost" name="epost" type="email" inputmode="email" autocomplete="email" required>
+            <p class="fel" id="k-epost-fel" hidden>Kolla att e-postadressen stämmer.</p>
+          </div>
+          <div>
+            <label for="k-tel">Telefon <small>(om du vill bli uppringd)</small></label>
+            <input id="k-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel">
+          </div>
+          <div class="hel">
+            <label for="k-text">När, var och ungefär hur många barn?</label>
+            <textarea id="k-text" name="text" placeholder="Till exempel: två klasser i åk 4, gärna i mars"></textarea>
+          </div>
+          <div class="falla" aria-hidden="true"><label for="k-webb">Lämna tomt</label><input id="k-webb" name="webb" tabindex="-1" autocomplete="off"></div>
+          <div class="hel">
+            <button class="btn" type="submit">Skicka</button>
+            <p class="fin">Jag använder uppgifterna bara för att svara dig. <a href="villkor.html#integritet">Så hanterar jag dem</a>. Vill du hellre mejla? <a href="mailto:info@floatingcode.se">info@floatingcode.se</a></p>
+          </div>
+        </form>
+      </div>
+      <div class="tack" id="kontakt-tack" tabindex="-1" hidden>
+        <div class="stor">💌</div>
+        <h2>Tack, nu har jag fått ditt meddelande!</h2>
+        <p>Jag hör av mig inom några dagar. Flyt lugnt! 🌊</p>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -396,17 +471,64 @@ footer a{color:var(--mint)}
 </footer>
 
 <script>
-/* Knapparna öppnar ett färdigt mejl. Ämnet står i data-amne på varje knapp.
-   Fungerar skriptet inte öppnas ändå ett tomt mejl till rätt adress. */
-document.querySelectorAll('a[data-amne]').forEach(function(a){
-  var text = 'Hej Angelica!\r\n\r\n'
-    + 'Vi är (företag, skola eller kommun): \r\n'
-    + 'Ungefär hur många barn: \r\n'
-    + 'När: \r\n'
-    + 'Telefon: \r\n';
-  a.href = 'mailto:info@floatingcode.se?subject=' + encodeURIComponent(a.dataset.amne)
-    + '&body=' + encodeURIComponent(text);
-});
+/* FORMULÄRET. Svaren går till Google-formuläret Förfrågan från hemsidan (Boka).
+   Ändra inte frågorna där utan att ändra numren här. Töms adressen öppnas ett färdigt mejl i stället. */
+const GOOGLE = {
+  adress: 'https://docs.google.com/forms/d/e/1FAIpQLSc1xeFa9bFH6_9t0ZxxHmf9JcrSTnEHRvYiNQMNDd6jVLAhtQ/formResponse',
+  falt: { arende: 'entry.20246362', namn: 'entry.146819477', org: 'entry.1756099296', epost: 'entry.2075202076', tel: 'entry.1542655805', text: 'entry.1954924643' }
+};
+(function(){
+  const f = document.getElementById('kontakt-form');
+  const fore = document.getElementById('kontakt-fore');
+  const tack = document.getElementById('kontakt-tack');
+
+  /* Knapparna väljer rätt ärende i listan */
+  document.querySelectorAll('a[data-arende]').forEach(function(a){
+    a.addEventListener('click', function(){
+      f.arende.value = a.dataset.arende;
+      if (matchMedia('(hover: hover)').matches) setTimeout(function(){ f.namn.focus({preventScroll: true}); }, 700);
+    });
+  });
+
+  function fel(id, visa){
+    document.getElementById(id + '-fel').hidden = !visa;
+    const i = document.getElementById(id);
+    i.classList.toggle('ogiltig', visa);
+    i.setAttribute('aria-invalid', visa ? 'true' : 'false');
+    if (visa) i.setAttribute('aria-describedby', id + '-fel'); else i.removeAttribute('aria-describedby');
+    return visa;
+  }
+  function kolla(){
+    const a = fel('k-namn', !f.namn.value.trim());
+    const b = fel('k-org', !f.org.value.trim());
+    const c = fel('k-epost', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.epost.value.trim()));
+    const forsta = a ? f.namn : b ? f.org : c ? f.epost : null;
+    if (forsta) forsta.focus();
+    return !forsta;
+  }
+  function mejl(){
+    const rad = 'Hej Angelica!\r\n\r\n' + f.text.value.trim() + '\r\n\r\n'
+      + f.namn.value.trim() + '\r\n' + f.org.value.trim() + '\r\n' + f.epost.value.trim() + '\r\n' + f.tel.value.trim();
+    location.href = 'mailto:info@floatingcode.se?subject=' + encodeURIComponent(f.arende.value) + '&body=' + encodeURIComponent(rad);
+  }
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (f.webb.value) return;            // robotar fyller i den dolda rutan
+    if (!kolla()) return;
+    if (!GOOGLE.adress) { mejl(); return; }
+    const knapp = f.querySelector('button');
+    knapp.disabled = true; knapp.textContent = 'Skickar …';
+    const data = new URLSearchParams();
+    Object.keys(GOOGLE.falt).forEach(function(k){ data.append(GOOGLE.falt[k], f[k].value.trim()); });
+    try {
+      await fetch(GOOGLE.adress, { method: 'POST', mode: 'no-cors', body: data });
+      fore.hidden = true; tack.hidden = false; tack.focus();
+    } catch (x) {
+      knapp.disabled = false; knapp.textContent = 'Skicka';
+      mejl();                             // går det inte att skicka öppnas ett mejl
+    }
+  });
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
