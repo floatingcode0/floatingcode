@@ -1125,13 +1125,14 @@ const HANDELSER = [
     lanktext: "Se lediga veckor →"
   },
   {
-    datum: "2027-04-06",
+    datum: "2027-04-07",
     visadatum: ["6–7", "APR"],
-    titel: "Floating Code på SETT-mässan",
+    titel: "Vi ses på SETT, monter L:19",
     emoji: "🏫",
     nedrakning: { till: "2027-04-06", text: "till SETT" },
-    text: "Vi ställer ut på SETT 2027 på Kistamässan i Stockholm, 6–7 april. Kom förbi och testa spel som barn har byggt! Mer info kommer.",
-    lank: ""
+    text: "För dig som jobbar i en skola eller kommun. Testa spel som barn har byggt och snurra kodhjulet. Du kan vinna en workshop till hela klassen.",
+    lank: "https://my.easyfairs.com/registration-link/259334/6665834cde398d7469fd86fb3bc8ca33376cd74cd07b3bb31cb2c4a8e8a20680",
+    lanktext: "Hämta din gratisbiljett →"
   }
 ];
 
@@ -1185,7 +1186,7 @@ const HANDELSER = [
         '<h3>' + h.titel + (h.emoji ? ' ' + h.emoji : '') + '</h3>' +
         nedrakningsrad(h) +
         '<p>' + h.text + '</p>' +
-        (h.lank ? '<a href="' + h.lank + '">' + (h.lanktext || 'Läs mer →') + '</a>' : '') +
+        (h.lank ? '<a href="' + h.lank + '"' + (/^https?:/.test(h.lank) ? ' target="_blank" rel="noopener"' : '') + '>' + (h.lanktext || 'Läs mer →') + '</a>' : '') +
         (h.lank2 ? '<br><a href="' + h.lank2 + '">' + (h.lanktext2 || 'Läs mer →') + '</a>' : '') +
       '</div>';
     lista.appendChild(el);

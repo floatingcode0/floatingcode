@@ -162,6 +162,9 @@ section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
 .snart-kort h3{font-size:1.15rem;margin-bottom:.35rem}
 .snart-kort p{font-size:.97rem;margin-bottom:.8rem}
 .snart-kort a{font-weight:800;margin-top:auto}
+.snart-kort.sett{grid-column:1/-1;background:var(--mint-soft)}
+.sett-knappar{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin:0!important}
+.sett-knappar a{margin-top:0}
 
 section.faq > h2{margin-bottom:1rem}
 .faq details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:.8rem;padding:1rem 1.3rem}
@@ -326,6 +329,13 @@ footer a{color:var(--mint)}
     <section class="block" id="pa-gang">
       <h2>På gång för skolan</h2>
       <div class="snart">
+        <!-- SETT-kortet döljs av sig självt efter mässan (data-till). -->
+        <div class="snart-kort sett" id="sett" data-till="2027-04-07">
+          <span class="tagg">6–7 april, Kistamässan</span>
+          <h3>Vi ses på SETT, monter L:19 🏫</h3>
+          <p>Testa spel som barn har byggt och snurra kodhjulet. Du kan vinna en workshop till hela klassen. Vill du ha en egen tid i montern? Mejla mig, så bestämmer vi.</p>
+          <p class="sett-knappar"><a class="btn" href="https://my.easyfairs.com/registration-link/259334/6665834cde398d7469fd86fb3bc8ca33376cd74cd07b3bb31cb2c4a8e8a20680" target="_blank" rel="noopener">Hämta din gratisbiljett</a> <a data-amne="Boka en tid på SETT" href="mailto:info@floatingcode.se">Boka en tid med mig →</a></p>
+        </div>
         <div class="snart-kort" id="skollicens">
           <span class="tagg">planerad till hösten 2027</span>
           <h3>Skollicens i Scratch</h3>
@@ -397,5 +407,11 @@ document.querySelectorAll('a[data-amne]').forEach(function(a){
 });
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Döljer kort med data-till när datumet har passerat */
+document.querySelectorAll('.snart-kort[data-till]').forEach(function(k){
+  if (new Date() > new Date(k.dataset.till + 'T23:59:59')) k.style.display = 'none';
+});
+</script>
 </body>
 </html>
