@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  ÄR ROBLOX SÄKERT?  (guide för föräldrar)
+  Sidan ska hittas på Google av föräldrar och leda vidare till
+  gratisfilmen, föreläsningen och kurserna.
+  • Uppdatera faktan när Roblox ändrar sina regler, och byt då
+    datum på två ställen: "Uppdaterad" längst ner och
+    dateModified högst upp i koden.
+========================================================== -->
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Är Roblox säkert? En lärares guide för föräldrar | Floating Code</title>
+<meta name="description" content="Så ställer du in chatt, köp och skärmtid i Roblox, och fem frågor att ställa till ditt barn. Skriven av en lärare som själv bygger i Roblox.">
+<link rel="canonical" href="https://floatingcode.se/ar-roblox-sakert.html">
+<meta property="og:title" content="Är Roblox säkert? En lärares guide för föräldrar">
+<meta property="og:description" content="Så ställer du in chatt, köp och skärmtid, och fem frågor att ställa till ditt barn.">
+<meta property="og:image" content="https://floatingcode.se/logga.png">
+<meta property="og:url" content="https://floatingcode.se/ar-roblox-sakert.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Är Roblox säkert? En lärares guide för föräldrar",
+  "inLanguage": "sv",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "mainEntityOfPage": "https://floatingcode.se/ar-roblox-sakert.html",
+  "image": "https://floatingcode.se/foto/roblox-studio.webp",
+  "author": {"@type": "Person", "name": "Angelica Lewenhagen", "jobTitle": "Legitimerad lärare", "url": "https://floatingcode.se/#om-mig"},
+  "publisher": {"@type": "Organization", "name": "Floating Code", "url": "https://floatingcode.se/", "logo": {"@type": "ImageObject", "url": "https://floatingcode.se/logga.png"}}
+}
+</script>
+<link rel="icon" type="image/png" href="logga.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1D2A4D;
+  --navy-deep:#141F3B;
+  --ink:#2A3757;
+  --mint:#4FC3AB;
+  --mint-strong:#2FA98F;
+  --mint-soft:#DFF5EF;
+  --lavender:#9F84DE;
+  --lavender-strong:#7E5FC7;
+  --lavender-soft:#EFE9FB;
+  --bg:#F7FBFA;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow:0 8px 28px rgba(29,42,77,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.65;font-size:17px;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;color:var(--navy);line-height:1.2}
+a{color:var(--lavender-strong)}
+img{max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{
+  position:sticky;top:0;z-index:50;background:rgba(247,251,250,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,42,77,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1060px;margin:0 auto;padding:0 22px}
+.logo{
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;
+  color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:.5rem;
+}
+.logo img{height:40px;width:auto;object-fit:contain}
+.nav a.back{font-weight:800;color:var(--lavender-strong);text-decoration:none;font-size:.95rem}
+.hero{
+  padding:56px 0 40px;text-align:center;
+  background:
+    radial-gradient(500px 300px at 85% 0%, var(--lavender-soft) 0%, transparent 65%),
+    radial-gradient(500px 300px at 10% 100%, var(--mint-soft) 0%, transparent 65%),
+    var(--bg);
+}
+.hero h1{font-size:clamp(1.8rem,5.4vw,2.7rem);font-weight:600;max-width:20ch;margin:0 auto}
+.hero p{max-width:34rem;margin:1rem auto 0}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--mint-strong);
+  display:block;margin-bottom:.6rem;
+}
+.eyebrow::before{content:"-- ";opacity:.6}
+.vagval{display:flex;gap:.8rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:1.6rem}
+.vagval .btn{border:2px solid var(--navy);padding:.7rem 1.3rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
+  text-decoration:none;background:var(--navy);color:#fff;
+  box-shadow:0 6px 18px rgba(29,42,77,.25);transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.faq summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn-ljus{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.bevis{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;margin-top:1.8rem;font-size:.92rem;color:#56627F}
+.bevis strong{color:var(--navy);font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+
+main{padding:44px 0 70px}
+section.block{margin-bottom:3.2rem;scroll-margin-top:84px}
+section.block > h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:.4rem}
+section.block > p.ingress{max-width:38rem;margin-bottom:1.4rem}
+
+section.faq > h2{margin-bottom:1rem}
+.faq details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-bottom:.8rem;padding:1rem 1.3rem}
+.faq summary{cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.05rem}
+.faq details p{margin-top:.6rem;font-size:.97rem}
+
+.tips-ruta{
+  background:linear-gradient(120deg,var(--lavender-strong) 0%,var(--lavender) 60%,var(--mint) 130%);
+  border-radius:var(--radius);padding:1.6rem 1.8rem;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+}
+.tips-ruta p{margin:0;max-width:34rem}
+.tips-ruta .btn{background:#fff;color:var(--lavender-strong);box-shadow:0 8px 22px rgba(20,31,59,.25)}
+
+/* Formuläret */
+.kontakt{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:6px solid var(--lavender);padding:1.7rem 1.8rem 1.8rem;max-width:760px;margin:0 auto;scroll-margin-top:84px}
+.kontakt h2{font-size:clamp(1.4rem,4vw,1.8rem);margin-bottom:.3rem}
+.kontakt form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;margin-top:1.2rem}
+.kontakt .hel{grid-column:1/-1}
+@media(max-width:620px){.kontakt{padding:1.4rem 1.2rem 1.5rem}.kontakt form{grid-template-columns:1fr}}
+.kontakt label{display:block;font-weight:800;color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+.kontakt label small{font-weight:600;color:#56627F}
+.kontakt input,.kontakt select,.kontakt textarea{width:100%;font:inherit;color:var(--ink);background:#FBFDFD;border:2px solid #C9D3E6;border-radius:14px;padding:.7rem .9rem;min-height:50px}
+.kontakt textarea{min-height:104px;resize:vertical;line-height:1.5}
+.kontakt select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D2A4D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.6rem}
+.kontakt input:focus,.kontakt select:focus,.kontakt textarea:focus{outline:3px solid var(--mint);outline-offset:1px;border-color:var(--navy)}
+.kontakt .fel{color:#A3264B;font-weight:700;font-size:.92rem;margin-top:.3rem}
+.kontakt .fel[hidden]{display:none}
+.kontakt .ogiltig{border-color:#A3264B}
+.kontakt .falla{position:absolute;left:-9999px}
+.kontakt button{border:0;cursor:pointer;font-size:1.05rem;padding:.85rem 2rem}
+.kontakt button[disabled]{opacity:.6;cursor:default}
+.kontakt .fin{font-size:.88rem;color:#56627F;margin-top:.8rem}
+.kontakt .tack{text-align:center;padding:1.6rem 0 .6rem}
+.kontakt .tack .stor{font-size:2.4rem;line-height:1.2}
+
+footer{
+  background:var(--navy-deep);color:#9FB0D6;text-align:center;
+  padding:2.2rem 22px;font-size:.92rem;
+}
+footer .flyt{
+  font-family:'Fredoka',sans-serif;color:var(--mint);font-size:1.15rem;margin-bottom:.4rem;
+}
+footer a{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+
+/* ---- Guiden ---- */
+main .wrap{max-width:820px}
+.lasbredd{max-width:none}
+.lasbredd p{margin-bottom:.9rem}
+.viktigast{background:var(--navy);color:#E8EEF9;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem 1.8rem}
+section.viktigast > h2{color:#fff;font-size:1.3rem;margin-bottom:1rem}
+.viktigast ol{list-style:none;counter-reset:v;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.4rem}
+@media(max-width:620px){.viktigast ol{grid-template-columns:1fr}}
+.viktigast li{counter-increment:v;display:flex;gap:.7rem;align-items:flex-start;font-weight:700;line-height:1.4}
+.viktigast li::before{content:counter(v);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--navy-deep);display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:.95rem}
+.konton{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:1.2rem 0 1.4rem}
+@media(max-width:820px){.konton{grid-template-columns:1fr}}
+.konto{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:6px solid var(--mint);padding:1.2rem 1.3rem}
+.konto.lav{border-top-color:var(--lavender)}.konto.navy{border-top-color:var(--navy)}
+.konto h3{font-size:1.15rem}
+.konto .alder{font-family:'Fredoka',sans-serif;font-weight:600;color:#1F7F6B;margin:.1rem 0 .7rem}
+.konto.lav .alder{color:var(--lavender-strong)}.konto.navy .alder{color:var(--navy)}
+.konto dt{font-weight:800;color:var(--navy);font-size:.88rem}
+.konto dd{margin:0 0 .5rem;font-size:.96rem;line-height:1.5}
+.nb-ruta{background:var(--lavender-soft);border-radius:18px;padding:1.2rem 1.4rem;margin-top:1.2rem}
+.nb-ruta h3{font-size:1.08rem;margin-bottom:.3rem}
+.nb-ruta p:last-child{margin-bottom:0}
+.gorsa{list-style:none;counter-reset:g;margin:1.1rem 0}
+.gorsa li{counter-increment:g;position:relative;padding:.85rem 0 .85rem 3.2rem;border-bottom:1px solid rgba(29,42,77,.1)}
+.gorsa li:last-child{border-bottom:none}
+.gorsa li::before{content:counter(g);position:absolute;left:0;top:.8rem;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:600}
+.gorsa b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.08rem;line-height:1.3}
+.prat{list-style:none;display:grid;gap:.7rem;margin:1.1rem 0}
+.prat li{background:var(--card);border-radius:18px 18px 18px 4px;box-shadow:var(--shadow);padding:.85rem 1.15rem;font-weight:700;color:var(--navy);width:fit-content;max-width:100%}
+.prat li:nth-child(even){background:var(--mint-soft)}
+.punkt{list-style:none;margin:.8rem 0 1rem}
+.punkt li{position:relative;padding:.3rem 0 .3rem 1.5rem}
+.punkt li::before{content:"▸";position:absolute;left:0;color:var(--mint-strong)}
+.studio{display:grid;grid-template-columns:.9fr 1.1fr;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+@media(max-width:760px){.studio{grid-template-columns:1fr}}
+.studio img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+@media(max-width:760px){.studio img{height:240px}}
+.studio>div{padding:1.6rem 1.7rem;align-self:center}
+.studio h2{font-size:clamp(1.3rem,4vw,1.7rem);margin-bottom:.5rem}
+.studio p{margin-bottom:.9rem}
+.vidare{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.2rem}
+@media(max-width:820px){.vidare{grid-template-columns:1fr}}
+.vidare a{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem;text-decoration:none;color:var(--ink);display:block}
+.vidare a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.vidare .em{font-size:1.6rem;display:block;line-height:1.2;margin-bottom:.3rem}
+.vidare b{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--navy);font-size:1.1rem;display:block;margin-bottom:.25rem}
+.vidare span.mer{font-weight:800;color:var(--lavender-strong);display:block;margin-top:.6rem}
+.vem{display:flex;gap:1.2rem;align-items:center;background:var(--mint-soft);border-radius:var(--radius);padding:1.2rem 1.4rem}
+.vem img{width:92px;height:92px;flex:none}
+@media(max-width:520px){.vem{align-items:flex-start}.vem img{width:72px;height:72px}}
+.kallor{font-size:.9rem;color:#56627F;margin-top:1.4rem}
+.kallor a{color:var(--lavender-strong)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">
+      <img src="maskot.png" alt="Floating Code">
+      <span>Floating Code</span>
+    </a>
+    <a class="back" href="index.html">← Till startsidan</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">för dig som är förälder</span>
+    <h1>Är Roblox säkert?</h1>
+    <p>Det kan det vara, om du som vuxen är med. Jag är lärare och bygger själv i Roblox. Här är det viktigaste att veta.</p>
+    <div class="vagval">
+      <a class="btn" href="#stall-in">Ställ in kontot</a>
+      <a class="btn btn-ljus" href="#fem-fragor">Fem frågor till ditt barn</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ DET VIKTIGASTE ============ -->
+    <section class="block viktigast">
+      <h2>Det viktigaste först</h2>
+      <ol>
+        <li>Koppla ditt konto till barnets.</li>
+        <li>Bestäm om barnet får chatta.</li>
+        <li>Sätt en gräns för köp.</li>
+        <li>Spela ihop ibland, och fråga vem barnet spelar med.</li>
+      </ol>
+    </section>
+
+    <section class="block lasbredd" id="vad-ar-roblox">
+      <h2>Vad är Roblox?</h2>
+      <p>Roblox är en app full av spel som användarna själva har byggt. Barnet har en egen figur och hoppar mellan spelen. Appen är gratis, men i många spel kan man köpa saker för Robux, och de kostar riktiga pengar.</p>
+      <p>Roblox är ett av de fem sociala medier som flest barn mellan 8 och 19 år använder i Sverige, enligt <a href="https://svenskarnaochinternet.se/rapporter/barnen-och-internet-2026/barn-och-ungdomars-anvandning-av-sociala-medier/" target="_blank" rel="noopener">Internetstiftelsen</a>.</p>
+    </section>
+
+    <!-- ============ NYTT 2026 ============ -->
+    <section class="block" id="nytt">
+      <h2>Det här ändrades under 2026</h2>
+      <p class="ingress">Reglerna har ändrats mycket på ett år. Många äldre guider stämmer därför inte längre.</p>
+      <div class="konton">
+        <div class="konto">
+          <h3>Roblox Kids</h3>
+          <p class="alder">5 till 8 år</p>
+          <dl>
+            <dt>Spel</dt><dd>Milda spel som har granskats extra.</dd>
+            <dt>Chatt</dt><dd>Av, tills en förälder slår på den.</dd>
+          </dl>
+        </div>
+        <div class="konto lav">
+          <h3>Roblox Select</h3>
+          <p class="alder">9 till 15 år</p>
+          <dl>
+            <dt>Spel</dt><dd>Fler spel, som också har granskats extra.</dd>
+            <dt>Chatt</dt><dd>Öppnas stegvis efter en ålderskontroll. Du kan ändra den.</dd>
+          </dl>
+        </div>
+        <div class="konto navy">
+          <h3>Roblox</h3>
+          <p class="alder">från 16 år</p>
+          <dl>
+            <dt>Spel</dt><dd>Nästan alla spel. Några kräver att man har fyllt 18.</dd>
+            <dt>Chatt</dt><dd>På efter en ålderskontroll.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="lasbredd">
+        <p><strong>Ingen kan chatta utan en ålderskontroll.</strong> Då tittar Roblox på ansiktet i kameran eller på en legitimation. Enligt Roblox raderas bilden direkt efteråt. Sedan kan barnet bara chatta med andra i ungefär samma ålder och med betrodda vänner.</p>
+        <div class="nb-ruta">
+          <h3>Räcker det?</h3>
+          <p>Alla tycker inte det. I december 2026 stämde den amerikanska konsumentmyndigheten FTC och flera delstater Roblox. De menar att företaget inte skyddar barn tillräckligt och att föräldrar har fått fel bild av säkerheten. Roblox håller inte med. Lita därför inte bara på inställningarna.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STÄLL IN KONTOT ============ -->
+    <section class="block lasbredd" id="stall-in">
+      <h2>Ställ in kontot tillsammans</h2>
+      <p class="ingress">Sätt dig bredvid barnet och gör det ihop. Då vet barnet också varför.</p>
+      <ol class="gorsa">
+        <li><b>Koppla ditt konto</b> Öppna Roblox på barnets konto. Gå till Inställningar, sedan Parental Controls och tryck på Add parent.</li>
+        <li><b>Visa att du är vuxen</b> Roblox vill se en legitimation eller ett kreditkort.</li>
+        <li><b>Kolla födelsedatumet</b> Det styr vilka spel och vilken chatt barnet får.</li>
+        <li><b>Bestäm om chatten</b> Du kan stänga av den helt.</li>
+        <li><b>Sätt en köpgräns per månad</b> Den gäller inte presentkort.</li>
+        <li><b>Bestäm skärmtiden</b> Du kan sätta en gräns per dag till och med 12 år.</li>
+        <li><b>Titta igenom vänlistan</b> Där kan du blockera personer. Du kan också blockera enskilda spel.</li>
+      </ol>
+      <p>Menyerna kan byta namn. Hittar du inte rätt finns allt på <a href="https://about.roblox.com/parental-controls" target="_blank" rel="noopener">Roblox egen sida för föräldrar</a>, på engelska.</p>
+    </section>
+
+    <!-- ============ FEM FRÅGOR ============ -->
+    <section class="block lasbredd" id="fem-fragor">
+      <h2>Fem frågor till ditt barn</h2>
+      <ul class="prat">
+        <li>Vilket spel är roligast just nu? Får jag prova?</li>
+        <li>Vem brukar du spela med?</li>
+        <li>Har någon bett dig byta till en annan app?</li>
+        <li>Har någon lovat dig gratis Robux?</li>
+        <li>Vad gör du om något känns konstigt?</li>
+      </ul>
+      <p>Säg redan nu att barnet aldrig får skäll för att det berättar.</p>
+    </section>
+
+    <!-- ============ OM NÅGOT HAR HÄNT ============ -->
+    <section class="block lasbredd" id="om-nagot-hander">
+      <h2>Om något har hänt</h2>
+      <ul class="punkt">
+        <li>Lyssna först, och lägg inte skulden på barnet.</li>
+        <li>Spara chattar och användarnamn innan ni blockerar.</li>
+        <li>Anmäl personen i Roblox.</li>
+        <li>Ring polisen på <a href="tel:11414">114&nbsp;14</a>. Är det bråttom ringer du <a href="tel:112">112</a>.</li>
+      </ul>
+      <p>Läs mer hos <a href="https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/sexuella-overgrepp-mot-barn-pa-natet/" target="_blank" rel="noopener">Polisen</a>.</p>
+    </section>
+
+    <!-- ============ ROBLOX STUDIO ============ -->
+    <section class="block" id="roblox-studio">
+      <div class="studio">
+        <img src="foto/roblox-studio.webp" alt="Ett barn bygger ett eget spel i Roblox Studio" loading="lazy" width="1400" height="856">
+        <div>
+          <h2>Är Roblox Studio säkert?</h2>
+          <p>Roblox Studio är verktyget där spelen byggs. Barnet sitter vid en dator och bygger sin egen värld, och behöver inte prata med någon annan för att göra det.</p>
+          <p>Vill barnet visa sitt spel går det att bjuda in upp till tio vänner i ungefär samma ålder. Då behövs ålderskontrollen, så gör det tillsammans.</p>
+          <p>Det är den delen av Roblox som jag lär ut. Barnet får skapa i stället för att bara spela.</p>
+          <a class="btn" href="aktuella-kurser.html#digitala-kurser">Se kursen i Roblox Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDARE ============ -->
+    <section class="block" id="vidare">
+      <h2>Vill du veta mer?</h2>
+      <div class="vidare">
+        <a href="https://forms.gle/MNNCKcmaanFLvzPh9" target="_blank" rel="noopener"><span class="em">🎁</span><b>Få en gratis film</b>Se hur man börjar i Scratch och Roblox Studio, på ungefär 3 minuter. Du får den när du skriver upp dig på nyhetsbrevet.<span class="mer">Skriv upp dig →</span></a>
+        <a href="aktuella-kurser.html#forelasning"><span class="em">🔒</span><b>Tryggt på Roblox</b>Min digitala föreläsning för föräldrar. Du ser den hemifrån.<span class="mer">Läs om föreläsningen →</span></a>
+        <a href="floating-code-cup.html"><span class="em">🏆</span><b>Floating Code Cup</b>Barn mellan 8 och 15 år bygger ett eget spel hemma. Det är gratis att vara med.<span class="mer">Läs om Cupen →</span></a>
+      </div>
+    </section>
+
+    <!-- ============ VANLIGA FRÅGOR ============ -->
+    <section class="block faq lasbredd" id="fragor">
+      <h2>Vanliga frågor</h2>
+      <details>
+        <summary>Från vilken ålder är Roblox?</summary>
+        <p>Kontona börjar vid 5 år. Barn upp till 8 år hamnar i Roblox Kids, där chatten är av tills en förälder slår på den.</p>
+      </details>
+      <details>
+        <summary>Kan jag stänga av chatten?</summary>
+        <p>Ja. Koppla ditt konto till barnets, så styr du chatten under Parental Controls. Det går tills barnet fyller 16.</p>
+      </details>
+      <details>
+        <summary>Kostar Roblox pengar?</summary>
+        <p>Nej, det är gratis att spela. Men i många spel kan man köpa saker för Robux, och de kostar riktiga pengar. Sätt en köpgräns och spara inte ditt kort på barnets konto.</p>
+      </details>
+      <details>
+        <summary>Finns det gratis Robux?</summary>
+        <p>Nej. Den som lovar gratis Robux vill oftast åt barnets lösenord.</p>
+      </details>
+    </section>
+
+    <div class="vem lasbredd">
+      <img src="profil.webp" alt="Angelica Lewenhagen" width="600" height="600" loading="lazy">
+      <p style="margin:0">Jag heter Angelica Lewenhagen. Jag är legitimerad lärare, driver Floating Code och har lärt barn att skapa med teknik i tio år. Undrar du något? Mejla <a href="mailto:info@floatingcode.se">info@floatingcode.se</a>.</p>
+    </div>
+
+    <p class="kallor lasbredd"><strong>Uppdaterad 30 december 2026.</strong> Källor: <a href="https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available" target="_blank" rel="noopener">Roblox om kontona för olika åldrar</a>, <a href="https://about.roblox.com/newsroom/2026/01/roblox-age-checks-required-to-chat" target="_blank" rel="noopener">Roblox om ålderskontrollen</a>, <a href="https://about.roblox.com/parental-controls" target="_blank" rel="noopener">Roblox om föräldrakontrollerna</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-experiences-and-places" target="_blank" rel="noopener">Roblox om att bjuda in testare</a>, <a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-sue-roblox-putting-children-risk-online-sexual-predation-deceiving-users-about-safety" target="_blank" rel="noopener">FTC om stämningen</a>, <a href="https://svenskarnaochinternet.se/rapporter/barnen-och-internet-2026/barn-och-ungdomars-anvandning-av-sociala-medier/" target="_blank" rel="noopener">Internetstiftelsen</a> och <a href="https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/sexuella-overgrepp-mot-barn-pa-natet/" target="_blank" rel="noopener">Polisen</a>. Floating Code är inte en del av Roblox.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="flyt">Flyt lugnt! 🌊</div>
+  Frågor? Mejla <a href="mailto:info@floatingcode.se">info@floatingcode.se</a><br>
+  <a href="index.html">Startsida</a> · <a href="aktuella-kurser.html">Kurser</a> · <a href="boka.html">Boka för skola &amp; kommun</a> · <a href="floating-code-cup.html">Floating Code Cup</a> · <a href="villkor.html">Köpvillkor &amp; integritet</a>
+</footer>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
