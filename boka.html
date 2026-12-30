@@ -513,9 +513,8 @@ const GOOGLE = {
   }
   f.addEventListener('submit', async function(e){
     e.preventDefault();
-    if (f.webb.value) return;            // robotar fyller i den dolda rutan
     if (!kolla()) return;
-    if (!GOOGLE.adress) { mejl(); return; }
+    if (f.webb.value || !GOOGLE.adress) { mejl(); return; }   // robotar fyller i den dolda rutan
     const knapp = f.querySelector('button');
     knapp.disabled = true; knapp.textContent = 'Skickar …';
     const data = new URLSearchParams();
