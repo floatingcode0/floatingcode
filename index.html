@@ -203,6 +203,7 @@ header .wrap{max-width:1220px}
 .cursor{display:inline-block;width:9px;height:1.1em;background:var(--mint);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .float-shape{position:absolute;border-radius:50%;opacity:.55;pointer-events:none;animation:floaty 7s ease-in-out infinite}
+.hero-grid{position:relative;z-index:1} /* texten ligger alltid framför cirklarna */
 .fs1{width:70px;height:70px;background:var(--mint-soft);top:14%;left:55%;animation-delay:0s}
 .fs2{width:44px;height:44px;background:var(--lavender-soft);bottom:16%;left:6%;animation-delay:2.2s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
@@ -676,7 +677,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
         <ul class="kurs-list">
           <li>Du behöver inte kunna något innan</li>
           <li>Var med var du än bor i Sverige</li>
-          <li>Temat släpps fredag 29 januari</li>
+          <li>Temat och finalplatsen släpps fredag 29 januari</li>
         </ul>
         <div class="jul-ned" id="cup-ned" data-tema="2027-01-29"></div>
         <div>
@@ -738,7 +739,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
         </ul>
         <!-- Nedräkningen fylls i automatiskt: dagar kvar till lucka 1
              under november, dagens lucka under 1–24 december.
-             Hela kortet visas 1 november–31 december. -->
+             Hela kortet visas 1 november–26 december. -->
         <div class="jul-ned" id="jul-ned"></div>
         <div class="jul-pris">0 kr <small style="font-size:.8rem;color:#C6D2EC">· gratis för alla · hela december</small></div>
         <div class="jul-knappar">
@@ -776,9 +777,9 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
       var rutnat = document.getElementById('jul-luckor');
       if (!rutnat) return;
       var nu = new Date();
-      /* Kortet visas 1 november–31 december och döljer sig självt övrig tid. */
+      /* Kortet visas 1 november–26 december och döljer sig självt övrig tid. */
       var kort = rutnat.closest('.jul-card');
-      if (kort && nu.getMonth() < 10) { kort.style.display = 'none'; return; }
+      if (kort && (nu.getMonth() < 10 || (nu.getMonth() === 11 && nu.getDate() > 26))) { kort.style.display = 'none'; return; }
       /* Nedräkning till lucka 1 (november) och dagens lucka (1–24 dec) */
       var ned = document.getElementById('jul-ned');
       if (ned) {
@@ -1059,7 +1060,7 @@ del.Touched:<span class="c-fn">Connect</span>(<span class="c-key">function</span
 
 <footer>
   <div class="flyt">Flyt lugnt! 🌊</div>
-  © 2026 Floating Code AB · Org.nr 559506-5433 · Stockholm<br>
+  © Floating Code AB · Org.nr 559506-5433 · Stockholm<br>
   <a href="aktuella-kurser.html" style="color:var(--mint)">Kurser</a> · <a href="boka.html" style="color:var(--mint)">Boka för skola &amp; kommun</a> · <a href="floating-code-cup.html" style="color:var(--mint)">Floating Code Cup</a> · <a href="https://discord.gg/XdJKcejZKn" style="color:var(--mint)" target="_blank" rel="noopener">Discord</a> · <a href="villkor.html" style="color:var(--mint)">Köpvillkor &amp; integritet</a>
 </footer>
 
@@ -1103,6 +1104,15 @@ markeraAktiv();
      lank: "" så visas ingen länk.
 ========================================================= */
 const HANDELSER = [
+  {
+    datum: "2027-01-29",
+    titel: "Cupens tema och finalplats släpps",
+    emoji: "🏆",
+    nedrakning: { till: "2027-01-29", text: "till avslöjandet" },
+    text: "Då berättar jag vad barnen ska bygga om och var finalen 2027 blir. Anmälan är redan öppen.",
+    lank: "floating-code-cup.html",
+    lanktext: "Läs om Cupen →"
+  },
   {
     datum: "2027-06-30",
     visadatum: ["LOV", "2027"],

@@ -166,6 +166,7 @@ header .wrap{max-width:1220px}
 }
 .oppen-notis strong{color:var(--navy)}
 .float-shape{position:absolute;border-radius:50%;opacity:.55;pointer-events:none;animation:floaty 7s ease-in-out infinite}
+.hero-grid{position:relative;z-index:1} /* texten ligger alltid framför cirklarna */
 .fs1{width:70px;height:70px;background:var(--gold-soft);top:14%;left:55%;animation-delay:0s}
 .fs2{width:44px;height:44px;background:var(--lavender-soft);bottom:16%;left:6%;animation-delay:2.2s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
@@ -400,7 +401,7 @@ footer .flyt{
     <div>
       <span class="hero-badge">🏆 ANMÄLAN ÖPPEN · CUP 2027 · 8–15 ÅR</span>
       <h1>Floating Code Cup: Sveriges spelutvecklingstävling <span class="hl-mint">för barn</span></h1>
-      <p class="lead">Barn <strong>8–15 år</strong> från hela Sverige bygger sina egna spel i <strong>Roblox Studio</strong> och tävlar om att vinna Floating Code Cup. <strong class="hl-mint">Du tävlar hemifrån, var du än bor i landet, och det kostar ingenting att vara med.</strong> Årets tema släpps <strong>29 januari 2027</strong>.<span id="tema-ned"></span></p>
+      <p class="lead">Barn <strong>8–15 år</strong> från hela Sverige bygger sina egna spel i <strong>Roblox Studio</strong> och tävlar om att vinna Floating Code Cup. <strong class="hl-mint">Du tävlar hemifrån, var du än bor i landet, och det kostar ingenting att vara med.</strong> Den <strong>29 januari 2027</strong> släpper jag årets tema och berättar var finalen blir.<span id="tema-ned"></span></p>
       <a class="btn btn-primary" href="https://forms.gle/tF7uAgk39r8CFeTx8" target="_blank" rel="noopener">Anmäl ditt barn till 2027 →</a>
       <a class="btn btn-ghost" href="#sponsor">För företag &amp; sponsorer</a>
       <p class="oppen-notis" style="margin-top:1.4rem"><strong>🎉 Anmälan till Floating Code Cup 2027 är öppen!</strong> Första upplagan 2026 samlade över 100 barn från hela Sverige. <a href="#efter-cupen" style="color:var(--navy);font-weight:700">Se hur det blev ↓</a></p>
@@ -412,7 +413,7 @@ footer .flyt{
       <ul class="cup-fakta">
         <li>För barn 8–15 år i hela Sverige</li>
         <li>Bygg ditt eget spel i Roblox Studio</li>
-        <li>Temat släpps 29 januari 2027</li>
+        <li>Temat och platsen för finalen släpps 29 januari 2027</li>
         <li>Tävla hemifrån, var du än bor</li>
         <li>Final på scen framför publik</li>
         <li>Följ allt på TikTok @floatingcode</li>
@@ -442,7 +443,7 @@ footer .flyt{
       <div class="steg-card gold">
         <div class="steg-num">3.</div>
         <h3>Finalen 🏆</h3>
-        <p>De bästa bidragen går till final, där vinnaren av Floating Code Cup koras på scen framför publik. <strong>Platsen för finalen 2027 avslöjas 29 januari.</strong></p>
+        <p>De bästa bidragen går till final, där vinnaren av Floating Code Cup koras på scen framför publik. Finalen 2026 var i Göteborg. <strong>Var finalen 2027 blir berättar jag 29 januari.</strong></p>
       </div>
     </div>
     <div class="distans-ruta">
@@ -517,7 +518,7 @@ footer .flyt{
   <div class="wrap">
     <span class="eyebrow">för företag &amp; sponsorer</span>
     <h2>Var med och lyft Sveriges unga spelutvecklare 🚀</h2>
-    <p style="max-width:38rem;color:#C6D2EC">Första upplagan är genomförd: över 100 barn tävlade och finalen avgjordes live på stora scenen på Bricks and Games i Göteborg. Nu växer cupen, och inför 2027 söker jag partner som vill vara med från start. Som sponsor förknippas ert varumärke med teknik, kreativitet och barns framtidstro, inför en engagerad publik av familjer, skolor och teknikintresserade.</p>
+    <p style="max-width:38rem;color:#C6D2EC">Första upplagan 2026 är genomförd: över 100 barn tävlade och finalen avgjordes på stora scenen på Bricks and Games i Göteborg. Nu växer cupen, och inför 2027 söker jag partner som vill vara med från start. Som sponsor förknippas ert varumärke med teknik, kreativitet och barns framtidstro, inför en engagerad publik av familjer, skolor och teknikintresserade.</p>
     <div class="sponsor-grid">
       <div class="sponsor-card">
         <div class="aud-emoji">📣</div>
@@ -526,13 +527,13 @@ footer .flyt{
       </div>
       <div class="sponsor-card">
         <div class="aud-emoji">🎪</div>
-        <h3>På plats på mässan</h3>
-        <p>Finalen 2027 avgörs på stora scenen på en mässa för spelintresserade. Platsen avslöjas 29 januari. Er logotyp syns där det händer.</p>
+        <h3>På finalen</h3>
+        <p>Finalen 2026 var på Bricks and Games i Göteborg. Var finalen 2027 blir berättar jag 29 januari. Er logotyp syns på scenen där vinnaren koras.</p>
       </div>
       <div class="sponsor-card">
         <div class="aud-emoji">📱</div>
         <h3>På TikTok</h3>
-        <p>Sponsorer lyfts fram i det vi visar från finalen på @floatingcode. Innehållet lever kvar långt efter mässdagen.</p>
+        <p>Sponsorer lyfts fram i det vi visar från finalen på @floatingcode. Innehållet lever kvar långt efter finalen.</p>
       </div>
     </div>
     <div class="sponsor-bild">
@@ -560,7 +561,7 @@ footer .flyt{
   <div class="wrap">
     <span class="eyebrow">floating code cup 2026</span>
     <h2>Så blev första Floating Code Cup 🎉</h2>
-    <p style="max-width:38rem">Över 100 barn från hela Sverige byggde egna spel på temat <strong>Framtid &amp; teknik</strong>. Den 3 oktober 2026 avgjordes finalen live på stora scenen på Bricks and Games i Göteborg, och i montern fick besökarna spela finalisternas spel själva.</p>
+    <p style="max-width:38rem">Över 100 barn från hela Sverige byggde egna spel på temat <strong>Framtid &amp; teknik</strong>. Den 3 oktober 2026 avgjordes finalen på stora scenen på Bricks and Games i Göteborg, och i montern fick besökarna spela finalisternas spel själva.</p>
 
     <div class="vinnare-grid">
       <div class="vinnare-card guld">
@@ -626,7 +627,7 @@ footer .flyt{
 
 <footer>
   <div class="flyt">Flyt lugnt! 🌊</div>
-  © 2026 Floating Code AB · Org.nr 559506-5433 · Stockholm<br>
+  © Floating Code AB · Org.nr 559506-5433 · Stockholm<br>
   <a href="aktuella-kurser.html" style="color:var(--mint)">Kurser</a> · <a href="boka.html" style="color:var(--mint)">Boka för skola &amp; kommun</a> · <a href="floating-code-cup.html" style="color:var(--mint)">Floating Code Cup</a> · <a href="villkor.html" style="color:var(--mint)">Köpvillkor &amp; integritet</a>
 </footer>
 
