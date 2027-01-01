@@ -268,6 +268,8 @@ footer a{color:var(--mint)}
               <b>Lediga veckor 2027</b>
               <!-- Ta bort raden när veckan är såld -->
               <ul class="veckor">
+                <!-- Raden döljs av sig själv efter datumet i data-till -->
+                <li data-till="2027-02-19">1 till 5 mars, sportlovet</li>
                 <li>28 juni till 2 juli</li>
                 <li>9 till 13 augusti</li>
                 <li>1 till 5 november, höstlovet</li>
@@ -531,8 +533,8 @@ const GOOGLE = {
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "63980dca919843dfbf4d3bd845c4c6ec"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
-/* Döljer kort med data-till när datumet har passerat */
-document.querySelectorAll('.snart-kort[data-till]').forEach(function(k){
+/* Döljer kort och veckor med data-till när datumet har passerat */
+document.querySelectorAll('[data-till]').forEach(function(k){
   if (new Date() > new Date(k.dataset.till + 'T23:59:59')) k.style.display = 'none';
 });
 </script>
